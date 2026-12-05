@@ -1,54 +1,34 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  interpolate,
-  useCurrentFrame,
-  useVideoConfig
-} from "remotion";
+import {AbsoluteFill, Sequence} from "remotion";
+import {AudioTrack} from "./components/AudioTrack";
+import {StudioBackground} from "./components/StudioBackground";
+import {SubtitleTrack} from "./components/SubtitleTrack";
+import {IntroScene} from "./scenes/IntroScene";
+import {FeatureScene} from "./scenes/FeatureScene";
+import {OutroScene} from "./scenes/OutroScene";
+import {defaultVideoProps, type StudioVideoProps} from "./types";
 
-export const Video: React.FC = () => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-
-  const opacity = interpolate(frame, [0, 30], [0, 1], {
-    extrapolateRight: "clamp"
-  });
-
-  const scale = interpolate(frame, [0, 45], [0.8, 1], {
-    extrapolateRight: "clamp"
-  });
-
+export const Video: React.FC<Partial<StudioVideoProps>> = (inputProps) => {
+  const props = {...defaultVideoProps, ...inputProps};
   return (
-    <AbsoluteFill
-      style={{
-        background:
-          "linear-gradient(135deg, #09090f 0%, #172554 55%, #6d28d9 100%)",
-        justifyContent: "center",
-        alignItems: "center",
-        color: "white",
-        fontFamily: "Arial, sans-serif"
-      }}
-    >
-      <div
-        style={{
-          opacity,
-          transform: `scale(${scale})`,
-          textAlign: "center"
-        }}
-      >
-        <div style={{ fontSize: 34, color: "#c4b5fd" }}>
-          REMOTION VIDEO STUDIO
-        </div>
-        <div style={{ fontSize: 100, fontWeight: 900, marginTop: 25 }}>
-          CREATE.
-        </div>
-        <div style={{ fontSize: 100, fontWeight: 900, color: "#a78bfa" }}>
-          ANIMATE.
-        </div>
-        <div style={{ fontSize: 30, marginTop: 35, opacity: 0.8 }}>
-          Frame {frame} · {fps} FPS
-        </div>
-      </div>
+    <AbsoluteFill style={{
+      backgroundColor: props.backgroundColor,
+      color: "white",
+      fontFamily: "Arial, Tahoma, sans-serif",
+      overflow: "hidden"
+    }}>
+      <StudioBackground accentColor={props.accentColor} backgroundColor={props.backgroundColor}/>
+      <Sequence from={0} durationInFrames={90}>
+        <IntroScene title={props.title} eyebrow={props.eyebrow} accentColor={props.accentColor}/>
+      </Sequence>
+      <Sequence from={78} durationInFrames={132}>
+        <FeatureScene accentColor={props.accentColor}/>
+      </Sequence>
+      <Sequence from={195} durationInFrames={105}>
+        <OutroScene accentColor={props.accentColor}/>
+      </Sequence>
+      <SubtitleTrack cues={props.subtitleCues} accentColor={props.accentColor}/>
+      <AudioTrack src={props.audioFile}/>
     </AbsoluteFill>
   );
 };
