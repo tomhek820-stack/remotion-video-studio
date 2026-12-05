@@ -2,7 +2,7 @@ import type {SubtitleCue} from "../types";
 
 const timestampToMs = (value: string): number => {
   const match = value.trim().match(/^(\d{2}):(\d{2}):(\d{2}),(\d{3})$/);
-  if (!match) throw new Error(\`Invalid SRT timestamp: \${value}\`);
+  if (!match) throw new Error("Invalid SRT timestamp: " + value);
   const [, hours, minutes, seconds, milliseconds] = match;
   return (((Number(hours) * 60 + Number(minutes)) * 60 + Number(seconds)) * 1000) + Number(milliseconds);
 };
