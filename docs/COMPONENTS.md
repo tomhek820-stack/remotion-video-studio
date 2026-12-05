@@ -8,6 +8,7 @@
 
 ## Visual components
 
+- `SceneTransition`: reusable fade-and-translate entrance/exit wrapper for scene boundaries.
 - `StudioBackground`: animated grid, glow, and orbit ring.
 - `AnimatedTitle`: spring-based title entrance with responsive sizing.
 - `SubtitleTrack`: frame-based caption overlay with fade edges and RTL text support.
