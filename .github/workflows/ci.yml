@@ -27,13 +27,21 @@ jobs:
         run: npm run build
       - name: Render MP4 smoke test
         run: mkdir -p out && npm run render:smoke -- --browser-executable=${{ steps.chrome.outputs.chrome-path }}
-      - name: Verify MP4
+      - name: Generate a project-specific production MP4
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: npm run produce -- --idea "رحلة علمية تشرح كيف تتحول أشعة الشمس إلى طاقة كهربائية. ثم نرى أثر التقنية في حياتنا اليومية." --duration 6 --width 1280 --height 720 --output out/generated-demo.mp4
+      - name: Verify both MP4 files
         run: |
           test -s out/ci-smoke.mp4
-          ffprobe -v error -show_entries format=format_name -of default=noprint_wrappers=1 out/ci-smoke.mp4
+          test -s out/generated-demo.mp4
+          ffprobe -v error -show_entries format=format_name,duration -of json out/ci-smoke.mp4
+          ffprobe -v error -show_entries format=format_name,duration -of json out/generated-demo.mp4
       - uses: actions/upload-artifact@v4
         with:
-          name: remotion-smoke-test
-          path: out/ci-smoke.mp4
+          name: remotion-production-validation
+          path: |
+            out/ci-smoke.mp4
+            out/generated-demo.mp4
           if-no-files-found: error
           retention-days: 7
