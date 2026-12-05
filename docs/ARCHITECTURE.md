@@ -1,23 +1,12 @@
-# Architecture
+# Implemented architecture
 
-Target architecture:
+1. **Brief input** — the CLI accepts an individual idea, title, duration, dimensions, FPS and optional human recording path.
+2. **Creative analysis** — `scripts/creative.ts` segments narration, groups dense sentence lists without discarding text, extracts subject keywords and infers a visual grammar.
+3. **Creative direction** — palette, mood, typography, camera framing and animation intent are derived locally from the brief.
+4. **Storyboard** — each scene receives a purpose, narration, keywords, visual mode, nodes, frame start and duration.
+5. **Validation** — scene continuity, whole-frame durations, narration and subtitle intervals are checked before rendering.
+6. **Procedural composition** — `src/index.tsx` assembles content-driven network, timeline, data, product, orbit or typography artwork.
+7. **Remotion rendering** — scene sequences, optional human audio and RTL captions are rendered to H.264 MP4.
+8. **Output verification** — the production CLI checks file size and the MP4 `ftyp` signature; CI additionally verifies format and duration using ffprobe.
 
-1. Project and creative brief layer.
-2. Brief validation layer.
-3. Creative direction specification layer.
-4. Storyboard planning layer.
-5. Dynamic scene composition layer.
-6. Procedural visual generation layer.
-7. Animation and camera layer.
-8. Typography layer.
-9. Audio and narration layer.
-10. Remotion rendering layer.
-11. Output validation layer.
-
-The creative specification must remain separate from rendering
-implementation.
-
-Use typed interfaces and validated project data.
-
-Do not claim autonomous LLM-based understanding without an actual
-model integration.
+The generator is deterministic and rule-based. It does not call a cloud model, paid API or external inference service. The six visual grammars are reusable low-level primitives, not finished compositions.
