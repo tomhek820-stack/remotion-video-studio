@@ -5,7 +5,7 @@ const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const required = [
   "src/Root.tsx", "src/Video.tsx", "src/types.ts",
   "src/components/StudioBackground.tsx", "src/components/AnimatedTitle.tsx",
-  "src/components/SubtitleTrack.tsx", "src/components/AudioTrack.tsx",
+  "src/components/SubtitleTrack.tsx", "src/components/AudioTrack.tsx", "src/components/SceneTransition.tsx",
   "src/scenes/IntroScene.tsx", "src/scenes/FeatureScene.tsx",
   "src/scenes/OutroScene.tsx", "src/lib/srt.ts", "docs/DEVELOPMENT.md"
 ];
