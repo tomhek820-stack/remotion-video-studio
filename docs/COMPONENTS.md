@@ -1,19 +1,22 @@
-# Reusable components
+# Components and visual grammars
 
-## Scenes
+## Production composition
+- `src/index.tsx`: Remotion root, dynamic MainComposition and CI SmokeTest.
+- `Video`: sequences project-specific scenes, optional voice recording and timed captions.
+- `GeneratedScene`: procedurally assembles artwork from scene data and the selected visual grammar.
 
-- `IntroScene`: animated title entrance and exit.
-- `FeatureScene`: responsive three-card feature layout with staggered entrances.
-- `OutroScene`: animated end card.
+## Current visual grammars
+- **network** — connected nodes and relationship lines.
+- **timeline** — sequential milestones and animated progress.
+- **data** — generated bar visualizations from scene keywords.
+- **product** — perspective product-stage composition.
+- **orbit** — animated orbital paths and bodies.
+- **typography** — large editorial title composition.
 
-## Visual components
+Scene content, labels, timing and mode selection come from the current project brief. These primitives are not pre-rendered finished video templates.
 
-- `SceneTransition`: reusable fade-and-translate entrance/exit wrapper for scene boundaries.
-- `StudioBackground`: animated grid, glow, and orbit ring.
-- `AnimatedTitle`: spring-based title entrance with responsive sizing.
-- `SubtitleTrack`: frame-based caption overlay with fade edges and RTL text support.
-- `AudioTrack`: optional audio layer backed by Remotion's `Audio` and `staticFile`.
+## Existing reusable components
+The original `IntroScene`, `FeatureScene`, `OutroScene`, `SceneTransition`, `StudioBackground`, `AnimatedTitle`, `SubtitleTrack` and `AudioTrack` remain in the repository as reusable components. The initial generated composition currently uses its own compact renderer in `src/index.tsx`; migration to separately testable scene modules is a future refactor.
 
 ## Subtitle data
-
-Use `parseSrt(source, fps)` from `src/lib/srt.ts` to parse SRT text into `SubtitleCue[]`. It accepts standard comma-millisecond timestamps, preserves UTF-8 text, strips simple inline tags, and returns cues sorted by start frame.
+`parseSrt(source, fps)` from `src/lib/srt.ts` parses SRT timestamps and Arabic text. It is unit-tested, but SRT file import is not yet wired into the production CLI.
