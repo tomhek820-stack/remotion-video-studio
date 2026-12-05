@@ -1,16 +1,1 @@
-import {readFileSync, existsSync} from "node:fs";
-import {strict as assert} from "node:assert";
-
-const pkg = JSON.parse(readFileSync("package.json", "utf8"));
-const required = [
-  "src/Root.tsx", "src/Video.tsx", "src/types.ts",
-  "src/components/StudioBackground.tsx", "src/components/AnimatedTitle.tsx",
-  "src/components/SubtitleTrack.tsx", "src/components/AudioTrack.tsx", "src/components/SceneTransition.tsx",
-  "src/scenes/IntroScene.tsx", "src/scenes/FeatureScene.tsx",
-  "src/scenes/OutroScene.tsx", "src/lib/srt.ts", "docs/DEVELOPMENT.md"
-];
-for (const path of required) assert.ok(existsSync(path), `Missing required project file: ${path}`);
-for (const script of ["dev", "build", "render", "render:vertical", "render:smoke", "typecheck", "test"]) {
-  assert.ok(pkg.scripts[script], `Missing npm script: ${script}`);
-}
-console.log(`Project structure validated: ${required.length} required files and 7 scripts.`);
+import{readFileSync,existsSync}from"node:fs";import{strict as assert}from"node:assert";const p=JSON.parse(readFileSync("package.json","utf8"));const paths=["src/index.ts","scripts/creative.ts","scripts/generate-project.ts","scripts/produce.ts","public/voice-recorder.html","tests/creative.test.ts","docs/GETTING_STARTED.md"];for(const x of paths)assert.ok(existsSync(x),"Missing "+x);for(const x of["dev","build","generate","produce","render:smoke","typecheck","test"])assert.ok(p.scripts[x],"Missing npm script "+x);console.log("Project structure validated.");

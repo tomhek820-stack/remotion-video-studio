@@ -1,44 +1,35 @@
 # Universal Generative Motion Studio
 
-An API-key-free, procedural video production platform built around Remotion.
+An API-key-free, project-specific video production engine built with React, TypeScript and Remotion.
 
-## Core philosophy
+## Production path
 
-Every video is creatively designed and assembled for its individual request.
+**Idea → creative direction → adaptive storyboard → generated scene specifications → procedural artwork → Remotion animation → human voice recording/subtitles → MP4.**
 
-This is not a template replacement tool.
+This is not a finished-template replacement tool. The local deterministic generator derives scene segmentation, visual grammar, palette, keywords and timeline from each individual brief. It does not claim autonomous LLM understanding and calls no paid API.
 
-Reusable technical components are permitted, but finished creative
-compositions must be generated dynamically.
+## Install and verify
 
-## Main capabilities
+```bash
+npm install
+npm run validate
+npm run typecheck
+npm test
+npm run build
+```
 
-- Dynamic creative direction.
-- Original storyboards.
-- Procedural 2D and 3D graphics.
-- Project-specific animations.
-- Dynamic scene composition.
-- Arabic and English typography.
-- Genuine human Arabic narration workflow.
-- Local audio and media management.
-- Remotion rendering.
-- MP4 export.
+## Generate a new creative project
 
-## No mandatory AI API keys
+```bash
+npm run generate -- --idea "اشرح كيف تتعلم الشبكات العصبية من البيانات ثم تتخذ قرارات ذكية." --duration 30 --width 1080 --height 1920
+```
 
-The application uses local code, procedural generation, user-provided
-media, structured creative briefs and local rendering.
+## Generate and render an MP4
 
-ChatGPT and Codex can be used interactively to develop creative briefs
-and implement the software.
+```bash
+npm run produce -- --idea "رحلة علمية تكشف كيف تتحول الطاقة الشمسية إلى كهرباء." --duration 24 --width 1080 --height 1920 --output out/solar-story.mp4
+```
 
-## Development
+Import a real recording stored inside `public/` using `--voice audio/narration.webm`. Open `public/voice-recorder.html` over HTTPS or localhost to record through the microphone. Download the recording and place it under `public/audio/`; the recorder never uploads audio.
 
-See `CODEX_MISSION.md` and `AGENTS.md`.
-
-See `docs/` for the architecture and production requirements.
-
-## Current status
-
-Foundation and development specification initialized.
-Features must be implemented and tested before being marked complete.
+The generator currently uses local deterministic rules, not an AI model. The voice workflow records/imports genuine human audio; synthetic TTS is not mislabeled as human. Android/Termux rendering depends on Chromium/native binary compatibility; GitHub Actions is the reproducible rendering environment.
