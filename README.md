@@ -2,13 +2,15 @@
 
 An API-key-free, project-specific video production engine built with React, TypeScript and Remotion.
 
-## Production path
+## Verified production path
 
-**Idea → creative direction → adaptive storyboard → generated scene specifications → procedural artwork → Remotion animation → human voice recording/subtitles → MP4.**
+**Idea → local creative direction → adaptive storyboard → scene specifications → procedural artwork → Remotion animation → optional human voice recording and captions → H.264 MP4.**
 
-This is not a finished-template replacement tool. The local deterministic generator derives scene segmentation, visual grammar, palette, keywords and timeline from each individual brief. It does not claim autonomous LLM understanding and calls no paid API.
+This is not a finished-template replacement tool. The local deterministic generator derives scene segmentation, visual grammar, palette, keywords and timing from each individual brief. It does not claim autonomous LLM understanding and calls no paid API.
 
 ## Install and verify
+
+Requires Node.js 20+, npm and Chromium supported by Remotion.
 
 ```bash
 npm install
@@ -32,4 +34,12 @@ npm run produce -- --idea "رحلة علمية تكشف كيف تتحول الط
 
 Import a real recording stored inside `public/` using `--voice audio/narration.webm`. Open `public/voice-recorder.html` over HTTPS or localhost to record through the microphone. Download the recording and place it under `public/audio/`; the recorder never uploads audio.
 
-The generator currently uses local deterministic rules, not an AI model. The voice workflow records/imports genuine human audio; synthetic TTS is not mislabeled as human. Android/Termux rendering depends on Chromium/native binary compatibility; GitHub Actions is the reproducible rendering environment.
+## Verified CI production
+
+GitHub Actions runs typechecking, unit tests, a Remotion bundle, a smoke render, a separate six-second project-specific MP4 render and ffprobe verification. The generated validation video is published as the `remotion-production-validation` workflow artifact.
+
+## Current scope
+
+The generator uses local deterministic rules, not an AI model. Human audio is recorded/imported by the user; synthetic TTS is not mislabeled as human. The current composition provides six 2D visual grammars. Per-scene voice editing, SRT import, audio mixing, 3D, anti-repetition memory and a graphical storyboard editor remain future work.
+
+Android/Termux rendering depends on Chromium/native binary compatibility; GitHub Actions is the reproducible rendering environment.
