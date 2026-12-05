@@ -19,11 +19,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
-      - run: npm run render:smoke
+      - run: npm run build -- --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
+      - run: npm run render:smoke -- --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
       - uses: actions/upload-artifact@v4
         with:
           name: remotion-smoke-test
