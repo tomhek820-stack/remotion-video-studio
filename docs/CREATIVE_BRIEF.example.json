@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "title": "Original Video Project",
+    "language": "ar",
+    "genre": "custom",
+    "objective": "Describe the purpose of this video",
+    "audience": "Describe the target audience",
+    "durationSeconds": 45,
+    "aspectRatio": "16:9"
+  },
+  "creativeDirection": {
+    "concept": "Create an original concept for this project",
+    "mood": [],
+    "visualLanguage": "",
+    "colorDirection": [],
+    "typographyDirection": "",
+    "cameraDirection": "",
+    "animationDirection": "",
+    "audioDirection": ""
+  },
+  "storyboard": {
+    "scenes": []
+  },
+  "narration": {
+    "language": "ar",
+    "voiceProfile": "human-male",
+    "script": "",
+    "recordingAsset": null
+  },
+  "audio": {
+    "musicAsset": null,
+    "soundEffects": []
+  },
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "format": "mp4"
+  }
+}

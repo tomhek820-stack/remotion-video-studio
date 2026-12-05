@@ -1,26 +1,29 @@
 {
-  "name": "remotion-video-studio",
-  "version": "1.1.0",
+  "name": "universal-generative-motion-studio",
+  "version": "1.0.0",
   "private": true,
-  "description": "A modular Remotion video production studio",
+  "description": "An API-key-free, procedurally generated professional motion graphics and video production engine.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "remotion studio src/index.ts",
-    "build": "remotion compositions src/index.ts",
-    "render": "remotion render src/index.ts MainComposition out/main.mp4",
-    "render:vertical": "remotion render src/index.ts VerticalShort out/vertical.mp4",
-    "render:smoke": "remotion render src/index.ts SmokeTest out/ci-smoke.mp4",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/*.test.ts && node scripts/validate-project.mjs"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "render": "remotion render src/index.ts MainComposition out/video.mp4"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.548",
-    "remotion": "4.0.548",
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "@remotion/cli": "^4.0.0",
+    "remotion": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@types/react": "18.3.12",
-    "@types/react-dom": "18.3.1",
-    "typescript": "5.7.2"
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
   }
 }

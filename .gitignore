@@ -1,7 +1,16 @@
 node_modules/
 out/
+dist/
+build/
+coverage/
+.cache/
 .DS_Store
 *.log
 .env
 .env.*
 !.env.example
+*.mp4
+*.mov
+*.webm
+*.wav
+*.mp3
