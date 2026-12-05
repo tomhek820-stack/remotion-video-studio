@@ -1,13 +1,16 @@
 {
   "name": "remotion-video-studio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "A documented Remotion video creation studio",
+  "description": "A modular Remotion video production studio",
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "build": "remotion compositions src/index.ts",
-    "render": "remotion render src/index.ts MainComposition out/video.mp4",
-    "typecheck": "tsc --noEmit"
+    "render": "remotion render src/index.ts MainComposition out/main.mp4",
+    "render:vertical": "remotion render src/index.ts VerticalShort out/vertical.mp4",
+    "render:smoke": "remotion render src/index.ts SmokeTest out/ci-smoke.mp4",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.ts && node scripts/validate-project.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.0",
