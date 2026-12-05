@@ -24,13 +24,15 @@ export const SceneTransition: React.FC<Props> = ({
     {extrapolateLeft: "clamp", extrapolateRight: "clamp"}
   );
   const distance = direction === "none" ? 0 : direction === "up" ? 26 : -26;
-  const translateY = interpolate(frame, [0, enterFrames, durationInFrames - exitFrames, durationInFrames], [distance, 0, 0, -distance], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp"
-  });
+  const translateY = interpolate(
+    frame,
+    [0, enterFrames, durationInFrames - exitFrames, durationInFrames],
+    [distance, 0, 0, -distance],
+    {extrapolateLeft: "clamp", extrapolateRight: "clamp"}
+  );
 
   return (
-    <AbsoluteFill style={{opacity, transform: \`translate3d(0, \${translateY}px, 0)\`}}>
+    <AbsoluteFill style={{opacity, transform: "translate3d(0, " + translateY + "px, 0)"}}>
       {children}
     </AbsoluteFill>
   );
