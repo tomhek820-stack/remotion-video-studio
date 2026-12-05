@@ -24,9 +24,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - name: Bundle Remotion
-        run: npm run build -- --browser-executable=${{ steps.chrome.outputs.chrome-path }}
+        run: npm run build
       - name: Render MP4 smoke test
-        run: npm run render:smoke -- --browser-executable=${{ steps.chrome.outputs.chrome-path }}
+        run: mkdir -p out && npm run render:smoke -- --browser-executable=${{ steps.chrome.outputs.chrome-path }}
       - name: Verify MP4
         run: |
           test -s out/ci-smoke.mp4
