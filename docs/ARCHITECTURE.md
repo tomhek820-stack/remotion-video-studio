@@ -5,7 +5,7 @@ The project separates composition registration, scene choreography, reusable vis
 - `src/Root.tsx`: registers landscape, vertical, and CI smoke-test compositions.
 - `src/Video.tsx`: orchestrates the default scene timeline and shared layers.
 - `src/scenes/`: self-contained scene components. Each scene uses Remotion's local frame inside its parent `Sequence`.
-- `src/components/`: reusable background, title, subtitle, and audio layers.
+- `src/components/`: reusable background, title, subtitle, audio, and scene-transition layers.
 - `src/lib/srt.ts`: converts SRT timestamps to frame-based subtitle cues.
 - `src/types.ts`: typed video props and editable defaults.
 
