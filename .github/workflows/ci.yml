@@ -31,6 +31,8 @@ jobs:
         env:
           CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: npm run produce -- --idea "رحلة علمية تشرح كيف تتحول أشعة الشمس إلى طاقة كهربائية. ثم نرى أثر التقنية في حياتنا اليومية." --duration 6 --width 1280 --height 720 --output out/generated-demo.mp4
+      - name: Install ffprobe for media verification
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Verify both MP4 files
         run: |
           test -s out/ci-smoke.mp4
