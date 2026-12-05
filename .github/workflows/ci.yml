@@ -34,6 +34,7 @@ jobs:
             git commit -m 'chore: refresh dependency lockfile [skip ci]'
             git push
           fi
+      - run: npm ci
       - run: npm run typecheck
       - run: npm test
       - run: npm run build -- --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
