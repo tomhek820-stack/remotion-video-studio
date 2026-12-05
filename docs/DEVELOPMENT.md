@@ -1,26 +1,29 @@
 # Development Guide
 
-## Composition
+## Development loop
 
-The main composition is registered in `src/Root.tsx`.
+1. Install dependencies with \`npm ci\`.
+2. Preview all compositions with \`npm run dev\`.
+3. Run \`npm run typecheck\` and \`npm test\`.
+4. Run \`npm run build\` to verify composition registration.
+5. Run \`npm run render:smoke\` to verify a real MP4 render.
 
-## Animation
+## Where to make changes
 
-The animation logic lives in `src/Video.tsx`.
+- Add or edit timeline scenes in \`src/scenes/\`.
+- Put reusable visual layers in \`src/components/\`.
+- Change the preset dimensions, FPS, or duration in \`src/config/compositions.ts\`.
+- Update typed content defaults in \`src/types.ts\`.
+- Add pure media or subtitle helpers in \`src/lib/\` and cover them with tests.
 
-Remotion provides:
-- useCurrentFrame()
-- useVideoConfig()
-- interpolate()
-- AbsoluteFill
+## Animation rules
 
-## Rendering
+Use \`useCurrentFrame()\`, \`useVideoConfig()\`, \`interpolate()\`, and \`spring()\`. Avoid wall-clock time, random values, network requests, and browser-only APIs in render components so every frame is deterministic.
 
-Run:
+## Pull request checklist
 
-npm run render
-
-## Customization
-
-Change text, colors, animation timing and composition dimensions
-in the source files.
+- TypeScript passes.
+- Unit tests pass.
+- Composition listing succeeds.
+- Smoke MP4 renders successfully.
+- Documentation is updated for new public props or commands.
