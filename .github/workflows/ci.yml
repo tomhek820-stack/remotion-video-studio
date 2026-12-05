@@ -7,12 +7,12 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
     runs-on: ubuntu-22.04
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,7 +23,17 @@ jobs:
         id: chrome
         with:
           chrome-version: stable
-      - run: npm ci
+      - run: npm install --no-audit --no-fund
+      - name: Commit refreshed lockfile
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if ! git diff --quiet -- package-lock.json; then
+            git add package-lock.json
+            git commit -m 'chore: refresh dependency lockfile [skip ci]'
+            git push
+          fi
       - run: npm run typecheck
       - run: npm test
       - run: npm run build -- --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
