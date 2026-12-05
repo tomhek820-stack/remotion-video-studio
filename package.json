@@ -13,8 +13,8 @@
     "test": "node --experimental-strip-types --test tests/*.test.ts && node scripts/validate-project.mjs"
   },
   "dependencies": {
-    "@remotion/cli": "4.0.0",
-    "remotion": "4.0.0",
+    "@remotion/cli": "4.0.548",
+    "remotion": "4.0.548",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },
