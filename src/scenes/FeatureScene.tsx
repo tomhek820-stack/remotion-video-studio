@@ -28,10 +28,10 @@ export const FeatureScene: React.FC<Props> = ({accentColor}) => {
               return (
                 <div key={item.number} style={{
                   flex: 1, minHeight: compact ? 150 : 250, padding: compact ? 22 : 34,
-                  borderRadius: 24, border: \`1px solid \${accentColor}55\`,
+                  borderRadius: 24, border: "1px solid " + accentColor + "55",
                   background: "linear-gradient(145deg, rgba(18,35,58,.94), rgba(7,13,26,.88))",
-                  opacity: alpha, transform: \`translateY(\${enter}px)\`,
-                  boxShadow: \`0 18px 50px \${accentColor}12\`
+                  opacity: alpha, transform: "translateY(" + enter + "px)",
+                  boxShadow: "0 18px 50px " + accentColor + "12"
                 }}>
                   <div style={{fontSize: compact ? 20 : 24, color: accentColor, fontWeight: 800}}>{item.number}</div>
                   <div style={{fontSize: compact ? 28 : 34, color: "white", fontWeight: 800, marginTop: 18}}>{item.title}</div>
