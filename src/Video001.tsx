@@ -121,12 +121,12 @@ const ProblemVisual: React.FC = () => {
         <PhoneGlyph x={8} y={8} scale={1.02} active/>
       </svg>
       <Panel style={{width:"58%",padding:24}}>
-        <Label color={C.cyan}>LOCAL DEVICE / ANDROID</Label>
+        <Label color={C.cyan}>LOCAL DEVICE / ANDROID · ILLUSTRATION</Label>
         <div dir="rtl" style={{fontSize:29,color:C.white,fontWeight:800,marginTop:22}}>طابور الرندر</div>
         {[0,1,2].map(i=><div key={i} style={{height:13,background:"#1A2B3D",borderRadius:9,marginTop:20,overflow:"hidden"}}>
           <div style={{height:"100%",width:Math.max(8,Math.min(100,cpu-i*24))+"%",background:i===0?C.amber:C.cyan}}/>
         </div>)}
-        <div style={{fontFamily:"monospace",fontSize:24,color:C.amber,marginTop:28}}>CPU LOAD · {Math.round(cpu)}%</div>
+        <div style={{fontFamily:"monospace",fontSize:24,color:C.amber,marginTop:28}}>مؤشر ضغط توضيحي</div>
         <div dir="rtl" style={{fontSize:21,color:C.muted,marginTop:13,lineHeight:1.6}}>الرندر الطويل يستهلك الذاكرة والقدرة.</div>
       </Panel>
     </div>
@@ -206,7 +206,7 @@ const TerminalVisual: React.FC = () => {
         <span style={{width:13,height:13,borderRadius:20,background:C.green}}/>
         <span style={{marginLeft:"auto",fontFamily:"monospace",fontSize:19,color:C.muted}}>TERMUX · COMMAND EXAMPLES</span>
       </div>
-      <div dir="ltr" style={{textAlign:"left",fontFamily:"monospace",fontSize:17,lineHeight:1.9,overflowWrap:"anywhere"}}>
+      <div dir="ltr" style={{textAlign:"left",fontFamily:"monospace",fontSize:20,lineHeight:1.9,overflowWrap:"anywhere"}}>
         {commands.slice(0,shown).map((command,i)=><div key={command} style={{padding:"12px 8px",marginBottom:9,background:i===shown-1?"rgba(37,217,232,.10)":"transparent",borderLeft:"3px solid "+(i===shown-1?C.cyan:C.line),color:i===shown-1?C.white:"#A8C0D3"}}>
           <span style={{color:C.green}}>$ </span>{command}
         </div>)}
