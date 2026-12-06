@@ -26,7 +26,7 @@ jobs:
         run: |
           mkdir -p out/lib-test
           npx remotion still src/index.tsx SyncedSubtitlesTest out/lib-test/synced-subtitles.png --frame=60 --scale=0.5 --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
-          npx remotion still src/index.tsx TerminalMockTest out/lib-test/terminal-mock.png --frame=60 --scale=0.5 --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
+          npx remotion still src/index.tsx TerminalMockTest out/lib-test/terminal-mock.png --frame=18 --scale=0.5 --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
           npx remotion still src/index.tsx OverlaysTest out/lib-test/overlays.png --frame=30 --scale=0.5 --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
       - uses: actions/upload-artifact@v4
         with:
