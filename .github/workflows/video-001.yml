@@ -3,6 +3,16 @@ name: Video 001 — Phone to Cloud Preview QA
 on:
   push:
     branches: [render/video-001]
+    paths:
+      - "src/Video001.tsx"
+      - "src/video001-entry.tsx"
+      - "scripts/video001_audio.py"
+      - "scripts/video001_render_qa.py"
+      - "productions/video-001/script.md"
+      - "productions/video-001/brief.md"
+      - "productions/video-001/shotlist.md"
+      - "productions/video-001/facts.md"
+      - "productions/video-001/assets.md"
   workflow_dispatch:
 
 permissions:
