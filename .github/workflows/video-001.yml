@@ -2,8 +2,6 @@ name: Video 001 — Paper History
 on:
   push:
     branches: [render/video-001]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -57,7 +55,7 @@ jobs:
       - name: Render 0.5-scale full preview
         run: |
           npx remotion render src/video001-entry.tsx PaperHistoryVideo qa/preview.mp4 \
-            --props=productions/video-001/render-props.json --scale=0.5 --codec=h264 \
+            --props=productions/video-001/render-props.json --scale=0.5 --codec=h264 --concurrency=4 \
             --browser-executable="$(which google-chrome)"
       - name: Create contact sheet and run preview QA
         run: |
@@ -66,7 +64,7 @@ jobs:
       - name: Final full-resolution render
         run: |
           npx remotion render src/video001-entry.tsx PaperHistoryVideo out/video-001.mp4 \
-            --props=productions/video-001/render-props.json --codec=h264 \
+            --props=productions/video-001/render-props.json --codec=h264 --concurrency=4 \
             --browser-executable="$(which google-chrome)"
       - name: Verify final video and write factual report
         run: |
