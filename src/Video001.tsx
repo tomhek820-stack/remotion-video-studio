@@ -238,7 +238,7 @@ const RunnerVisual: React.FC = () => {
         <div style={{fontFamily:"monospace",fontSize:23,color:i<done?C.white:C.muted}}>{step}</div>
       </div>)}
       <div style={{marginTop:30,padding:22,borderRadius:14,border:"1px solid "+C.amber,background:"#261F14",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-        <div><Label color={C.amber}>ARTIFACT READY</Label><div style={{fontFamily:"monospace",fontSize:22,color:C.white,marginTop:10}}>video-001.mp4</div></div>
+        <div><Label color={C.amber}>{done >= 4 ? "ARTIFACT READY" : "ARTIFACT / UPLOADING"}</Label><div style={{fontFamily:"monospace",fontSize:22,color:C.white,marginTop:10}}>video-001.mp4</div></div>
         <div style={{fontSize:34,color:C.amber}}>↓</div>
       </div>
     </Panel>
