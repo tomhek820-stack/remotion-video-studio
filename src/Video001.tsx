@@ -39,16 +39,16 @@ const Blueprint: React.FC = () => (
     <svg viewBox="0 0 1080 1920" preserveAspectRatio="none"
       style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: .12 }}>
       <defs>
-        <filter id="scan-noise">
-          <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/>
-          <feColorMatrix type="saturate" values="0"/>
-        </filter>
         <pattern id="scan-lines" width="4" height="6" patternUnits="userSpaceOnUse">
           <rect width="4" height="1" fill="#A8D6E0" opacity=".28"/>
         </pattern>
+        <pattern id="grain-dots" width="17" height="19" patternUnits="userSpaceOnUse">
+          <circle cx="3" cy="5" r="0.7" fill="#B6D5E2" opacity=".2"/>
+          <circle cx="13" cy="14" r="0.55" fill="#B6D5E2" opacity=".16"/>
+        </pattern>
       </defs>
-      <rect width="1080" height="1920" filter="url(#scan-noise)" opacity=".16"/>
-      <rect width="1080" height="1920" fill="url(#scan-lines)" opacity=".2"/>
+      <rect width="1080" height="1920" fill="url(#scan-lines)" opacity=".18"/>
+      <rect width="1080" height="1920" fill="url(#grain-dots)" opacity=".24"/>
     </svg>
     <div style={{ position: "absolute", inset: 28, border: "1px solid #25D9E822" }}/>
   </AbsoluteFill>
