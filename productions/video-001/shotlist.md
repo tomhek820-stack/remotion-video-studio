@@ -1,13 +1,14 @@
-# Shotlist — Paper as a travelling surface
+# Shotlist — Phone controls, cloud renders
 
-| Shot | Narration beat | Visual subject/action | Camera / composition | Motion | Audio / subtitle |
-|---|---|---|---|---|---|
-| 01 | Before paper | Bamboo writing slips and costly silk sit on a desk; a blank sheet enters frame | Macro overhead, vertical editorial stack | Bamboo slips slide aside; sheet unfurls | Sentence 1; estimated word highlight |
-| 02 | Chinese fibre craft | Mulberry/bast fibres soften in water and become pulp | Close top-down circular vat | Fibres swirl and gather | Sentence 2 |
-| 03 | Cai Lun attribution | A screen lifts a thin wet fibre layer; drops fall; the sheet dries | Diagrammatic side profile | Mesh rises; water drains; paper settles | Sentence 3 |
-| 04 | Earlier evidence | An archaeological paper fragment appears beside the later attribution | Museum-label composition | Fragment reveals under raking light | Sentence 4 |
-| 05 | Westward transmission | A hand-drawn route links China and Central Asia | Ink map, no modern political borders | Route is drawn as a single cinnabar stroke | Sentence 5 |
-| 06 | Talas tradition / Samarkand | Samarkand workshop: rag fibres, mould, drying sheets | Layered craft diagram | Fibre-to-sheet transformation | Sentence 6 |
-| 07 | Baghdad | A manuscript desk, reed pen and inkpot; paper receives Arabic writing | Intimate desk close-up | Pen writes a short original decorative mark | Sentence 7 |
-| 08 | Wider circulation | Manuscript leaves and route lines connect Baghdad, Damascus and Egypt | Editorial map plus folios | Pages fan outward | Sentence 8 |
-| 09 | Knowledge legacy | One sheet fills the frame; ink lines resolve into a connected manuscript grid | Quiet final hero composition | Ink stroke settles; title fades in | Sentence 9 and end title |
+| Scene | Beat | Original 2D composition | Motion / audio |
+|---|---|---|---|
+| 01 — Hook | 0–3s target | Oversized Arabic question over a dark blueprint grid; a phone outline appears as the visual anchor. | Word-by-word reveal, short cyan scan sweep. |
+| 02 — Constraint | Phone is weak for heavy rendering | Phone mockup with constrained CPU/RAM gauges; a render queue grows while the handset warms visually (no temperature claim). | Gauge pulses and queue cards stack; restrained low UI tick. |
+| 03 — Split | Phone controls, cloud computes | Phone and cloud runner separated by a thin amber/cyan bridge; source files move from phone to cloud. | Split-screen parallax and moving packet. |
+| 04 — Hero flow | Termux → git push → Actions runner → artifact → phone download | Five connected original SVG nodes with labels and directional path. | Data packet travels node to node; each node illuminates in narration order. |
+| 05 — Commands | Real command examples | Terminal window drawn in SVG/CSS, five LTR monospaced lines, one revealed at a time. Explicitly an illustrative mock. | Cursor and line highlight; no fake terminal output. |
+| 06 — Cloud work | Runner renders and stores output | Runner job cards, progress rail and artifact tile, then an arrow to a phone download panel. | Checkpoints activate in sequence; quiet UI ticks. |
+| 07 — Limits | GPU, minutes, preview scale | Three caution panels: standard runner CPU/no dedicated GPU, private minutes depend on plan, preview at 0.5 scale. | Amber warning edges; scale slider moves from preview to final. |
+| 08 — Takeaway | End card | Phone and cloud converge into a clean final lockup: “هاتفك يتحكم، والسحابة تنفّذ” and ABU MOHAMMED TECH. | Calm pullback, final cyan line draw, short sonic resolve. |
+
+All screens, terminals, diagrams and runner panels are code-drawn illustrations. No real GitHub screenshot or fabricated job status is shown.

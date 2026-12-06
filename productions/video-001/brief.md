@@ -1,42 +1,36 @@
-# تاريخ الورق: من الصين إلى العالم الإسلامي
+# Production Brief — Render from a phone
 
-## Project
-- Format: vertical 9:16, 1080×1920, 30 fps.
-- Target duration: approximately 60 seconds; final duration follows measured narration.
-- Language: Modern Standard Arabic (MSA).
-- Audience: curious general audience; concise historical documentary.
-- Editorial purpose: show paper as a material technology whose craft travelled and changed the everyday life of writing.
+## Topic
+Build and render a complete project from an Android phone using Termux and GitHub Actions, without a computer.
 
-## Specific concept
-A single warm sheet is born from soaked plant fibres, receives its first ink marks, then becomes a travelling surface. The film moves from early Chinese paper-making to Central Asian workshops, Samarkand and Baghdad. The sheet itself is the visual through-line: fibre → wet pulp → pressed sheet → ink → manuscript → connected centres of learning.
+## Delivery
+- Arabic MSA, simple and direct.
+- Vertical 9:16, 1080×1920, 30 fps.
+- Target duration: 45–60 seconds; actual duration follows measured narration.
+- Original Remotion composition; 2D only (SVG, CSS and procedural audio). No Three.js, WebGL, stock footage or third-party screenshots.
+- Intended audience: Arabic speakers who have only a phone.
 
-## Art direction
-- Palette: warm parchment (#E9D9B8), deep ink (#25231F), one muted cinnabar accent (#A44732).
-- Surface: procedural paper grain, deckled-edge silhouettes, faint fibre flecks, ink bleed and dry-brush strokes.
-- Typography: locally bundled Noto Naskh Arabic; large readable MSA titles, RTL captions, no letter-spacing.
-- Calligraphic accents: a few restrained pen strokes and ink flourishes, never decorative clutter.
-- Motion: slow paper reveals, fibres gathering, brush/pen strokes, map routes drawn as ink lines, page turns and restrained parallax.
-- Composition: editorial close-ups and graphic diagrams, no generic stock footage, no 3D, no WebGL, no Three.js.
+## Core message
+The phone controls the project and sends source files. A GitHub-hosted runner performs the heavy build and render. The finished MP4 is stored as a workflow artifact and downloaded back to the phone.
 
-## Narrative arc
-1. The need for a lighter writing surface.
-2. Paper-making in China before the familiar named attribution.
-3. Cai Lun's traditional attribution and process improvements.
-4. Craft transmission westward, with the Talas account labelled as tradition.
-5. Samarkand as an important centre.
-6. Baghdad and the wider Islamic manuscript culture.
-7. The enduring transformation of writing and knowledge.
+## Creative direction
+Dark technical blueprint (#050B16), restrained cyan (#25D9E8) and amber (#FFB84D), thin connector lines, subtle grid, scan noise, compact interface panels and original code-drawn mock UIs. Arabic composition is RTL. Terminal commands are LTR, monospaced and visibly presented as illustrative mock UI—not screenshots or a claim that a real run is in progress.
 
-## Historical safeguards
-- Say “تُنسب إلى تساي لون” rather than claiming he invented paper single-handedly.
-- Archaeological paper fragments predate the traditional 105 CE attribution.
-- The 751 Talas prisoner/craftsmen story is a later transmitted account, not a contemporary certainty.
-- Avoid unsupported claims about a single inventor, exact first workshop, or exact route.
-- Facts and sources are itemized in facts.md.
+## Story logic
+Question → phone limitation → split responsibilities → animated five-node pipeline → real CLI command sequence → cloud runner and artifact → honest limits → one takeaway and ABU MOHAMMED TECH end card.
 
-## Audio and delivery
-- Use a real repository recording only if productions/video-001/narration.mp3 exists at build time.
-- Otherwise use the Arabic Piper Kareem model, sentence by sentence, and label the voice SYNTHETIC.
-- No music. No unlicensed sound effects.
-- Word timings are estimated from measured sentence durations and marked ESTIMATED.
-- Export H.264 MP4; inspect 0.5-scale scene stills, 0.5-scale preview and contact sheet before final render.
+## Technical honesty
+- Standard GitHub-hosted Ubuntu runners are CPU VMs and do not include a dedicated GPU. GitHub documents GPU-powered larger runners for eligible Team/Enterprise plans.
+- Private-repository Actions usage draws from plan allowances and may incur charges after included minutes.
+- GitHub Actions is not unlimited free rendering.
+- Start with a low-scale preview; render full resolution only after the preview passes.
+- The five commands shown are valid GitHub CLI/Git commands. `gh workflow run` requires a workflow with `workflow_dispatch`.
+
+## Narration and captions
+Use productions/video-001/narration.mp3 only if a human recording exists before the run. No such recording is currently in this branch, so CI generates Arabic speech with Piper and labels it SYNTHETIC. Sentence durations are measured from generated audio; individual word boundaries are estimated from word lengths and labelled ESTIMATED.
+
+## Sound
+Original quiet procedural tonal bed and short UI ticks on node activation. Voice is the foreground. Duck the bed under narration and normalize the final mix to -16 LUFS integrated, true peak no higher than -1.5 dBTP.
+
+## Acceptance
+One half-scale still per scene, half-scale full preview, contact sheet, preview QA requiring an audio stream (silent=false), visual review and at most four correction loops, then 1080×1920 final MP4 and final QA. Upload MP4, QA files, contact sheet, production documents and factual report as GitHub Actions artifacts. Do not publish the video.

@@ -1,11 +1,12 @@
 # Asset and license register
 
-| Asset | Use | Origin / license | Status |
+| Asset | Use | Source / license | Status |
 |---|---|---|---|
-| Noto Naskh Arabic font | Arabic titles and captions | Google Fonts / SIL Open Font License 1.1; bundled through @fontsource/noto-naskh-arabic package | Package license to be recorded from installed package metadata in workflow |
-| Piper TTS engine | Synthetic Arabic narration if no human recording exists | Piper project; open-source software | Synthetic element; not a human recording |
-| Kareem Arabic voice model | Arabic speech synthesis | rhasspy/piper-voices ar/ar_JO/kareem/medium; repository metadata declares MIT; model card points to training dataset and says “License: See URL” | Model repository license is MIT; underlying dataset license is not independently verified in this production. Report this limitation. |
-| Visuals | Procedural SVG, CSS gradients, local generated paper/ink textures | Original code in this repository | No stock images or third-party footage |
-| Music / SFX | None | Not applicable | No unlicensed music or sound effects |
+| Noto Naskh Arabic | Arabic titles and word captions | Google Fonts / SIL Open Font License 1.1; bundled from `@fontsource/noto-naskh-arabic`. License text is in the installed package. | Bundled dependency; no external font fetch at render time. |
+| Piper TTS runtime | Synthetic Arabic narration when no human recording exists | Piper TTS project, GPL-3.0-or-later distribution. | Installed in CI; speech is labelled SYNTHETIC. |
+| Kareem Arabic voice | Arabic speech synthesis | `rhasspy/piper-voices`, `ar/ar_JO/kareem/medium`; model files and model card are downloaded from the upstream repository. | Model repository metadata identifies MIT; the training dataset license is not independently confirmed here. |
+| Visuals | Terminal, phone, cloud runner, flow nodes, panels, blueprint grid and scan texture | Original SVG/CSS/React code in this repository. | No stock footage, no external screenshots, no third-party visual assets. |
+| Pad and UI ticks | Quiet background bed and node-activation sounds | Generated procedurally in Python from sine waves; no sampled audio. | Original generated audio. |
+| Three.js / WebGL | Not used | Not applicable | 2D only. |
 
-No third-party photographs, video clips, or external stock assets are used.
+The video is not published. Its MP4 and QA outputs are retained only as GitHub Actions artifacts.

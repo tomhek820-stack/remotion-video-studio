@@ -1,33 +1,31 @@
 # Production Report — Video 001
 
-## Intended export
-- Title: تاريخ الورق: من الصين إلى العالم الإسلامي
-- Format: 1080×1920, 30 fps, H.264 MP4.
-- Target: approximately 60 seconds, with final duration determined by measured narration.
+This report is populated by the final GitHub Actions workflow from the actual render and ffprobe output. Until then, every export field below is intentionally marked pending.
 
-## Narration
-- Source selection: use productions/video-001/narration.mp3 from the repository if present.
-- Fallback: Piper Arabic Kareem, generated sentence by sentence.
-- Label: SYNTHETIC unless a repository human recording is actually present.
-- Scene boundaries: measured with ffprobe from each sentence audio segment.
-- Word timing: ESTIMATED; distributed within measured sentence durations because no forced-alignment model is used.
+## Production identity
+- Topic: Build and render from a phone with Termux + GitHub Actions.
+- Composition: 2D only; original code-drawn mock interfaces.
+- Target: 1080×1920, 30 fps, 45–60 seconds.
+- Narration source: SYNTHETIC unless a human recording exists at `productions/video-001/narration.mp3` before the workflow starts.
+- Subtitle method: sentence audio durations measured with ffprobe; per-word timing ESTIMATED from word lengths.
+
+## Actual export
+- Status: PENDING
+- MP4: PENDING
+- Duration, dimensions, frame rate, codecs and file size: PENDING
+
+## QA evidence
+- Scene stills at scale 0.5: PENDING
+- Full preview at scale 0.5: PENDING
+- Contact sheet reviewed: PENDING
+- Preview QA with silent=false: PENDING
+- Final QA: PENDING
+- Defects and corrections: PENDING
+- Fix loops (maximum four): PENDING
 
 ## Audio
-- Music: none.
-- Voice loudness target: -16 LUFS integrated, true peak at or below -1.5 dBTP, measured/normalized with FFmpeg loudnorm.
+- Procedural pad and UI activation ticks: PENDING
+- Voice ducking and -16 LUFS normalization: PENDING
 
-## Visual QA
-- 0.5-scale still for each scene: see qa/scene-*.png.
-- 0.5-scale full preview: qa/preview.mp4.
-- Contact sheet: qa/contact-sheet.png.
-- Automated checks: non-empty MP4, ffprobe video/audio stream metadata, expected dimensions/FPS, audio stream present, render duration consistency, and QA command configured with silent=false.
-- Human visual inspection: pending until the generated contact sheet and stills are reviewed after the workflow run.
-
-## Verified / not verified
-This report is updated by the workflow with actual render and ffprobe results. Do not treat intended settings as verified results.
-- Verified:
-- Not verified:
-- Defects found:
-- Fix loops:
-- Font and voice model license notes:
-- Synthetic elements:
+## Publication
+- Not published anywhere. Output is provided as a downloadable workflow artifact only.

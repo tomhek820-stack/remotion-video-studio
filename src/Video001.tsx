@@ -1,35 +1,361 @@
 import React from "react";
-import {AbsoluteFill,Audio,Sequence,staticFile,interpolate,useCurrentFrame,useVideoConfig} from "remotion";
-type Word={text:string;startFrame:number;endFrame:number};
-type Scene={id:string;title:string;caption:string;visual:string;startFrame:number;durationInFrames:number;wordTimings:Word[];timingLabel:string};
-export type PaperHistoryProps={title:string;width:number;height:number;fps:number;durationInFrames:number;audio:string;narrationType:string;subtitleTiming:string;scenes:Scene[]};
-export const defaultPaperHistoryProps:PaperHistoryProps={title:"تاريخ الورق: من الصين إلى العالم الإسلامي",width:1080,height:1920,fps:30,durationInFrames:1800,audio:"productions/video-001/narration.mp3",narrationType:"SYNTHETIC",subtitleTiming:"ESTIMATED",scenes:[]};
-const INK="#25231F",PAPER="#E9D9B8",ACCENT="#A44732",PALE="#F6EBD4",MUTED="#806F58";
-const Grain=()=> <svg viewBox="0 0 1080 1920" preserveAspectRatio="none" style={{position:"absolute",inset:0,width:"100%",height:"100%",opacity:.18,pointerEvents:"none"}}><defs><pattern id="paper-fibres" width="140" height="110" patternUnits="userSpaceOnUse"><path d="M8 16l24-2M68 38l19 1M30 82l26-2M101 91l16-1M91 12l13 2M5 57l12-1" stroke="#705A3E" strokeWidth="1.4" opacity=".38"/><circle cx="48" cy="28" r="1.5" fill="#705A3E" opacity=".35"/><circle cx="118" cy="62" r="1.2" fill="#705A3E" opacity=".3"/><circle cx="54" cy="96" r="1" fill="#705A3E" opacity=".32"/></pattern></defs><rect width="1080" height="1920" fill="url(#paper-fibres)"/></svg>;
-const Stroke=({d,p,color=INK}:{d:string;p:number;color?:string})=><path d={d} fill="none" stroke={color} strokeWidth="8" strokeLinecap="round" strokeDasharray="1400" strokeDashoffset={1400*(1-p)}/>;
-const PaperScene:React.FC<{scene:Scene;index:number}> =({scene,index})=>{
- const f=useCurrentFrame(),{height}=useVideoConfig(),p=interpolate(f,[0,35],[0,1],{extrapolateRight:"clamp"}),lift=interpolate(f,[0,35],[50,0],{extrapolateRight:"clamp"});
- const common={position:"absolute" as const,left:"8%",top:"31%",width:"84%",height:"38%"};
- return <AbsoluteFill style={{background:PAPER,color:INK,overflow:"hidden",fontFamily:"Noto Naskh Arabic,serif"}}>
- <div style={{position:"absolute",inset:28,border:"1px solid #806F5844"}}/><Grain/>
- <div style={{position:"absolute",top:"7%",left:"8%",right:"8%",display:"flex",justifyContent:"space-between",fontSize:20,color:MUTED}}><span>حكاية الورق</span><span>{String(index+1).padStart(2,"0")} / 09</span></div>
- <div style={{position:"absolute",top:"14%",left:"8%",right:"8%",textAlign:"center",opacity:p,transform:"translateY("+(1-p)*20+"px)"}}>
- <div style={{fontSize:23,color:ACCENT}}>من الصين إلى العالم الإسلامي</div><div style={{fontSize:58,fontWeight:800,lineHeight:1.4}}>{scene.title}</div><div style={{width:100,height:4,background:ACCENT,margin:"16px auto"}}/></div>
- <svg viewBox="0 0 1000 720" style={common}>
- {scene.visual==="bamboo"&&<g transform={"translate(0 "+lift+")"}>{Array.from({length:7},(_,i)=><g key={i} transform={"translate("+(110+i*48)+" 110) rotate(-4)"}><rect width="32" height="390" rx="12" fill="#B28B56" stroke="#735A3B" strokeWidth="4"/><path d="M8 28h16M8 54h16M8 80h16M8 106h16" stroke="#5D4A34" strokeWidth="3"/></g>)}<path d="M420 230Q600 190 810 260L790 520Q600 560 400 500Z" fill={PALE} stroke={MUTED} strokeWidth="5"/><Stroke d="M460 330Q580 250 700 340T780 420" p={p} color={ACCENT}/></g>}
- {scene.visual==="fibres"&&<g><circle cx="500" cy="360" r="260" fill="#D2BE99" stroke={MUTED} strokeWidth="9"/><circle cx="500" cy="360" r="220" fill="#C7B28C" stroke={PALE} strokeWidth="6"/>{Array.from({length:30},(_,i)=>{const a=i*2.4+f*.008,r=65+(i%7)*23;return <path key={i} d={"M"+(500+Math.cos(a)*r)+" "+(360+Math.sin(a)*r)+"q34 -24 62 12t48 8"} stroke={i%3?PALE:ACCENT} strokeWidth="5" fill="none" opacity={p}/>})}<circle cx="500" cy="360" r="180" fill="none" stroke={INK} strokeDasharray="8 16" strokeWidth="4"/></g>}
- {scene.visual==="screen"&&<g transform={"translate(0 "+lift+")"}><path d="M180 130L820 130L760 570L240 570Z" fill="#BCA47B" stroke={INK} strokeWidth="12"/>{Array.from({length:14},(_,i)=><path key={i} d={"M"+(230+i*42)+" 145L"+(260+i*37)+" 555"} stroke="#806F58" strokeWidth="2"/>)}<path d="M300 240Q500 210 700 245L690 480Q500 510 310 475Z" fill={PALE} stroke={MUTED} strokeWidth="5"/><path d="M300 540Q500 620 700 540" stroke={ACCENT} strokeWidth="8" fill="none"/></g>}
- {scene.visual==="fragment"&&<g><path d="M240 120Q500 90 760 140L750 580Q500 620 230 560Z" fill={PALE} stroke={MUTED} strokeWidth="6"/><path d="M330 260l90-55 80 40 70-25 85 70-35 120-115 40-120-30-70-80Z" fill="#D7C49F" stroke={MUTED} strokeWidth="3"/><Stroke d="M370 300q80-60 140 0t120 0M390 355q70-30 120 5t100-8" p={p}/><circle cx="730" cy="175" r="55" fill="none" stroke={ACCENT} strokeWidth="5"/></g>}
- {scene.visual==="route"&&<g><path d="M120 120Q290 40 470 180T870 170M150 520Q340 420 520 520T850 470" fill="none" stroke="#B9A47E" strokeWidth="3" strokeDasharray="7 15"/><g fill={PALE} stroke={INK} strokeWidth="4"><circle cx="180" cy="240" r="24"/><circle cx="510" cy="330" r="24"/><circle cx="810" cy="250" r="24"/></g><Stroke d="M180 240Q350 120 510 330T810 250" p={p} color={ACCENT}/><g fill={INK} fontSize="34" fontFamily="Noto Naskh Arabic"><text x="180" y="310" textAnchor="middle">الصين</text><text x="510" y="400" textAnchor="middle">سمرقند</text><text x="810" y="320" textAnchor="middle">بغداد</text></g></g>}
- {scene.visual==="workshop"&&<g><path d="M210 220Q500 190 790 220L780 560Q500 590 220 560Z" fill={PALE} stroke={MUTED} strokeWidth="5"/>{Array.from({length:9},(_,i)=><path key={i} d={"M"+(290+i*55)+" 280q-28 35 10 65t-5 70"} stroke={i%2?ACCENT:MUTED} strokeWidth="5" fill="none"/>)}<path d="M220 560H790" stroke={INK} strokeWidth="12"/><path d="M300 200H700" stroke={ACCENT} strokeWidth="8" strokeDasharray="12 16"/></g>}
- {scene.visual==="baghdad"&&<g><path d="M120 510Q500 450 880 510" fill="none" stroke={INK} strokeWidth="18"/><rect x="690" y="250" width="110" height="240" rx="25" fill="#44382B" stroke={INK} strokeWidth="7"/><ellipse cx="745" cy="250" rx="55" ry="18" fill="#211D18"/><path d="M240 180L570 180L620 480L210 480Z" fill={PALE} stroke={MUTED} strokeWidth="5"/><Stroke d="M285 260q70-90 150 0t130 0M280 330q80-60 160 0t110-5M300 390q100-50 190 0" p={p}/><path d="M820 160L600 420" stroke={ACCENT} strokeWidth="12" strokeLinecap="round"/></g>}
- {scene.visual==="spread"&&<g>{[0,1,2,3].map(i=><g key={i} transform={"translate("+(80+i*185)+" "+(130+i%2*45)+") rotate("+(-7+i*4)+" 100 220)"}><path d="M0 0Q100 -18 180 0L170 450Q80 420 0 450Z" fill={PALE} stroke={MUTED} strokeWidth="5"/><path d="M28 100q55-45 120 0M28 170q55-45 120 0M28 240q55-45 120 0M28 310q55-45 120 0" fill="none" stroke={INK} strokeWidth="5"/></g>)}</g>}
- {scene.visual==="legacy"&&<g><path d="M150 80Q500 40 850 80L850 630Q500 670 150 630Z" fill={PALE} stroke={MUTED} strokeWidth="6"/>{Array.from({length:8},(_,i)=><path key={i} d={"M"+(250+i*60)+" 170q-30 100 20 190t-5 190"} stroke={i%2?ACCENT:INK} strokeWidth="5" fill="none" opacity={p}/>)}<Stroke d="M220 560Q500 640 790 540" p={p} color={ACCENT}/></g>}
- </svg>
- <div dir="rtl" style={{position:"absolute",bottom:height*.095,left:"7%",width:"86%",minHeight:132,display:"flex",flexWrap:"wrap",alignContent:"center",justifyContent:"center",gap:"5px 10px",fontSize:28,lineHeight:1.8,textAlign:"center",fontFamily:"Noto Naskh Arabic,serif"}}>
- {scene.wordTimings.map((w,i)=>{const active=f>=w.startFrame&&f<w.endFrame,shown=f>=w.startFrame;return <span key={i} style={{opacity:shown?1:.36,color:active?ACCENT:INK,fontWeight:active?800:600,borderBottom:active?"2px solid "+ACCENT:"2px solid transparent"}}>{w.text}</span>})}
- </div>
- <div style={{position:"absolute",bottom:"4%",left:"8%",right:"8%",display:"flex",justifyContent:"space-between",fontSize:17,color:MUTED}}><span>تاريخ الورق</span><span>ESTIMATED</span></div>
- </AbsoluteFill>;
+import {
+  AbsoluteFill, Audio, Sequence, staticFile, interpolate,
+  useCurrentFrame, useVideoConfig
+} from "remotion";
+
+type WordTiming = { text: string; startFrame: number; endFrame: number };
+type Scene = {
+  id: string; title: string; caption: string; visual: string;
+  startFrame: number; durationInFrames: number;
+  wordTimings: WordTiming[]; timingLabel: string;
 };
-export const PaperHistoryVideo:React.FC<PaperHistoryProps>=(props)=><AbsoluteFill style={{background:PAPER}}>{props.scenes.map((s,i)=><Sequence key={s.id} from={s.startFrame} durationInFrames={s.durationInFrames} name={s.title}><PaperScene scene={s} index={i}/></Sequence>)}{props.audio?<Audio src={staticFile(props.audio)} volume={1}/>:null}</AbsoluteFill>;
+export type TechCloudProps = {
+  title: string; width: number; height: number; fps: number;
+  durationInFrames: number; audio: string; narrationType: string;
+  subtitleTiming: string; scenes: Scene[];
+};
+
+export const defaultTechCloudProps: TechCloudProps = {
+  title: "ابنِ وارندر مشروعاً كاملاً من جوالك",
+  width: 1080, height: 1920, fps: 30, durationInFrames: 1500,
+  audio: "productions/video-001/narration.mp3",
+  narrationType: "SYNTHETIC", subtitleTiming: "ESTIMATED", scenes: []
+};
+
+const C = {
+  bg: "#050B16", panel: "#0B1728", panel2: "#102238",
+  cyan: "#25D9E8", amber: "#FFB84D", white: "#EDF7FF",
+  muted: "#8FA8BD", line: "#24435A", green: "#69E3B1"
+};
+
+const Blueprint: React.FC = () => (
+  <AbsoluteFill style={{
+    backgroundColor: C.bg, overflow: "hidden",
+    backgroundImage:
+      "linear-gradient(rgba(37,217,232,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(37,217,232,.055) 1px,transparent 1px),radial-gradient(ellipse at 50% 42%,rgba(37,217,232,.11),transparent 58%)",
+    backgroundSize: "54px 54px,54px 54px,100% 100%"
+  }}>
+    <svg viewBox="0 0 1080 1920" preserveAspectRatio="none"
+      style={{ position: "absolute", inset: 0, width: "100%", height: "100%", opacity: .12 }}>
+      <defs>
+        <filter id="scan-noise">
+          <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <pattern id="scan-lines" width="4" height="6" patternUnits="userSpaceOnUse">
+          <rect width="4" height="1" fill="#A8D6E0" opacity=".28"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" filter="url(#scan-noise)" opacity=".16"/>
+      <rect width="1080" height="1920" fill="url(#scan-lines)" opacity=".2"/>
+    </svg>
+    <div style={{ position: "absolute", inset: 28, border: "1px solid #25D9E822" }}/>
+  </AbsoluteFill>
+);
+
+const Label: React.FC<{ children: React.ReactNode; color?: string }> = ({children, color = C.muted}) =>
+  <div style={{ color, fontSize: 20, fontWeight: 800, letterSpacing: 0 }}>{children}</div>;
+
+const Panel: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({children, style}) =>
+  <div style={{
+    border: "1px solid " + C.line, borderRadius: 20,
+    background: "linear-gradient(145deg,rgba(16,34,56,.96),rgba(7,16,29,.96))",
+    boxShadow: "0 22px 70px rgba(0,0,0,.25)", ...style
+  }}>{children}</div>;
+
+const PhoneGlyph: React.FC<{x?: number; y?: number; scale?: number; active?: boolean}> =
+  ({x = 0, y = 0, scale = 1, active = false}) => (
+  <g transform={"translate(" + x + " " + y + ") scale(" + scale + ")"}>
+    <rect x="0" y="0" width="210" height="390" rx="28" fill="#0A1422"
+      stroke={active ? C.cyan : "#55718A"} strokeWidth="6"/>
+    <rect x="13" y="28" width="184" height="325" rx="14" fill="#101F31"/>
+    <rect x="78" y="12" width="54" height="5" rx="3" fill="#7893A9"/>
+    <circle cx="105" cy="371" r="8" fill="#7893A9"/>
+    <path d="M28 84H178M28 112H158M28 140H170" stroke={C.cyan} strokeWidth="5" opacity=".72"/>
+    <rect x="28" y="178" width="150" height="78" rx="9" fill="#07111D" stroke={C.line} strokeWidth="3"/>
+    <path d="M42 202H155M42 224H128M42 244H145" stroke={C.amber} strokeWidth="4" opacity=".8"/>
+  </g>
+);
+
+const CloudGlyph: React.FC<{x?: number; y?: number; active?: boolean}> = ({x=0,y=0,active=false}) => (
+  <g transform={"translate(" + x + " " + y + ")"}>
+    <path d="M70 150C28 150 12 122 12 91C12 58 38 35 72 38C85 4 116 -8 150 8C169 17 181 34 184 54C222 49 252 75 252 110C252 137 230 156 202 156Z"
+      fill="#10263B" stroke={active ? C.cyan : "#55718A"} strokeWidth="6"/>
+    <rect x="78" y="77" width="112" height="60" rx="9" fill="#07111D" stroke={C.amber} strokeWidth="4"/>
+    <path d="M92 94H176M92 110H156M92 125H168" stroke={C.cyan} strokeWidth="4"/>
+  </g>
+);
+
+const HookVisual: React.FC = () => {
+  const f = useCurrentFrame();
+  const rise = interpolate(f, [0, 24], [60, 0], {extrapolateRight: "clamp"});
+  const pulse = 1 + Math.sin(f / 8) * .025;
+  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center"}}>
+    <div style={{position:"absolute",top:"17%",left:"9%",right:"9%"}}>
+      <Label color={C.cyan}>ABU MOHAMMED TECH / FIELD NOTE 001</Label>
+    </div>
+    <div dir="rtl" style={{
+      width:"84%",textAlign:"center",fontSize:76,lineHeight:1.45,
+      color:C.white,fontWeight:900,transform:"translateY("+rise+"px) scale("+pulse+")",
+      textShadow:"0 0 48px rgba(37,217,232,.18)"
+    }}>كيف تُرندر فيديو بدون حاسوب؟</div>
+    <svg viewBox="0 0 900 470" style={{width:"84%",height:470,marginTop:55}}>
+      <PhoneGlyph x={345} y={28} scale={.95} active/>
+      <path d="M450 0V-45M450 440V470" stroke={C.cyan} strokeWidth="3" strokeDasharray="7 12" opacity=".8"/>
+      <circle cx="450" cy={230+Math.sin(f/9)*10} r="10" fill={C.amber}/>
+    </svg>
+    <Label color={C.amber}>من هاتف واحد… إلى فيديو كامل</Label>
+  </AbsoluteFill>;
+};
+
+const ProblemVisual: React.FC = () => {
+  const f = useCurrentFrame();
+  const cpu = 32 + Math.min(58, f * 1.3);
+  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",padding:70}}>
+    <div dir="rtl" style={{fontSize:56,color:C.white,fontWeight:900,textAlign:"center",marginBottom:48}}>الهاتف يتحكم… لكنه لا يتحمل كل شيء</div>
+    <svg viewBox="0 0 920 620" style={{width:"100%",height:620}}>
+      <PhoneGlyph x={90} y={100} scale={1.05} active/>
+      <Panel style={{position:"absolute",left:"43%",right:"0",top:"15%",padding:28}}>
+        <Label color={C.cyan}>LOCAL DEVICE / ANDROID</Label>
+        <div style={{fontSize:30,color:C.white,fontWeight:800,marginTop:20}}>طابور الرندر</div>
+        {[0,1,2].map(i=><div key={i} style={{height:12,background:"#1A2B3D",borderRadius:9,marginTop:20,overflow:"hidden"}}>
+          <div style={{height:"100%",width:Math.max(8,Math.min(100,cpu-i*24))+"%",background:i===0?C.amber:C.cyan}}/>
+        </div>)}
+        <div style={{fontSize:25,color:C.amber,marginTop:28}}>CPU LOAD · {Math.round(cpu)}%</div>
+        <div style={{fontSize:21,color:C.muted,marginTop:12}}>رندر طويل = ضغط ووقت انتظار</div>
+      </Panel>
+      <path d="M340 450H830" stroke={C.line} strokeWidth="3" strokeDasharray="8 12"/>
+      <circle cx={420+Math.sin(f/6)*8} cy="450" r="9" fill={C.amber}/>
+    </svg>
+  </AbsoluteFill>;
+};
+
+const SplitVisual: React.FC = () => {
+  const f=useCurrentFrame();
+  const packet=interpolate(f,[0,75],[0,1],{extrapolateRight:"clamp"});
+  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",padding:65}}>
+    <div dir="rtl" style={{fontSize:57,color:C.white,fontWeight:900,textAlign:"center",marginBottom:60}}>قسّم العمل… ولا تُرهق هاتفك</div>
+    <svg viewBox="0 0 960 650" style={{width:"100%",height:650}}>
+      <PhoneGlyph x={100} y={90} scale={.92} active/>
+      <CloudGlyph x={590} y={190} active/>
+      <path d="M330 300C420 190 500 190 620 290" stroke={C.cyan} strokeWidth="6" fill="none" strokeDasharray="12 14"/>
+      <circle cx={330+packet*290} cy={300-Math.sin(packet*Math.PI)*105} r="13" fill={C.amber}/>
+      <text x="205" y="535" fill={C.cyan} fontSize="31" textAnchor="middle">الهاتف</text>
+      <text x="710" y="535" fill={C.cyan} fontSize="31" textAnchor="middle">السحابة</text>
+      <text x="480" y="600" fill={C.muted} fontSize="24" textAnchor="middle">تحكم وإرسال  ←  تنفيذ ورندر</text>
+    </svg>
+    <Panel style={{padding:"20px 30px",width:"86%",textAlign:"center"}}>
+      <Label color={C.amber}>PHONE = CONTROL  /  CLOUD = COMPUTE</Label>
+    </Panel>
+  </AbsoluteFill>;
+};
+
+const FlowVisual: React.FC = () => {
+  const f=useCurrentFrame();
+  const nodes=[
+    {name:"TERMUX",detail:"ملفات وأوامر",x:125,y:90},
+    {name:"GIT PUSH",detail:"رفع المشروع",x:125,y:290},
+    {name:"ACTIONS RUNNER",detail:"بناء ورندر",x:125,y:490},
+    {name:"ARTIFACT",detail:"ملف MP4",x:125,y:690},
+    {name:"DOWNLOAD",detail:"عودة للهاتف",x:125,y:890}
+  ];
+  const progress=interpolate(f,[0,150],[0,1],{extrapolateRight:"clamp"});
+  const active=Math.min(4,Math.floor(progress*5.001));
+  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",padding:"110px 62px"}}>
+    <div dir="rtl" style={{fontSize:54,color:C.white,fontWeight:900,textAlign:"center",marginBottom:36}}>رحلة الملف من يدك إلى السحابة… ثم إليك</div>
+    <svg viewBox="0 0 850 1060" style={{width:"100%",height:1060}}>
+      <path d="M205 165V300V500V700V900" stroke={C.line} strokeWidth="8" fill="none" strokeLinecap="round"/>
+      <path d={"M205 165V"+(165+735*progress)} stroke={C.cyan} strokeWidth="8" fill="none" strokeLinecap="round"/>
+      {nodes.map((node,i)=>{
+        const lit=i<=active;
+        return <g key={node.name} transform={"translate("+node.x+" "+node.y+")"}>
+          <circle cx="80" cy="0" r="42" fill={lit?"#123C4B":"#102033"} stroke={lit?C.cyan:C.line} strokeWidth="5"/>
+          <text x="80" y="10" textAnchor="middle" fill={lit?C.cyan:C.muted} fontSize="28" fontWeight="800">{String(i+1).padStart(2,"0")}</text>
+          <rect x="155" y="-48" width="510" height="96" rx="18" fill={lit?"#123044":"#0A1727"} stroke={lit?C.cyan:C.line} strokeWidth="3"/>
+          <text x="185" y="-5" fill={lit?C.white:C.muted} fontSize="30" fontWeight="800">{node.name}</text>
+          <text x="625" y="29" textAnchor="end" fill={lit?C.amber:C.muted} fontSize="22">{node.detail}</text>
+        </g>;
+      })}
+      <circle cx="205" cy={165+735*progress} r="14" fill={C.amber}/>
+      <circle cx="205" cy={165+735*progress} r="27" fill="none" stroke={C.amber} opacity=".5" strokeWidth="3"/>
+    </svg>
+    <Label color={C.cyan}>TERMUX → GIT PUSH → ACTIONS → ARTIFACT → PHONE</Label>
+  </AbsoluteFill>;
+};
+
+const TerminalVisual: React.FC = () => {
+  const f=useCurrentFrame();
+  const commands=[
+    "git init && git add . && git commit -m \"Initial commit\"",
+    "gh repo create my-project --private --source=. --remote=origin --push",
+    "gh workflow run video-001.yml",
+    "gh run watch",
+    "gh run download"
+  ];
+  const shown=Math.min(commands.length,Math.floor(f/27)+1);
+  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",padding:58}}>
+    <div dir="rtl" style={{fontSize:54,color:C.white,fontWeight:900,textAlign:"center",marginBottom:38}}>خمسة أوامر… والتحكم كله من الهاتف</div>
+    <Panel style={{width:"100%",padding:24,borderColor:C.cyan+"88"}}>
+      <div style={{display:"flex",alignItems:"center",gap:10,borderBottom:"1px solid "+C.line,paddingBottom:20,marginBottom:22}}>
+        <span style={{width:13,height:13,borderRadius:20,background:"#FF6B67"}}/>
+        <span style={{width:13,height:13,borderRadius:20,background:C.amber}}/>
+        <span style={{width:13,height:13,borderRadius:20,background:C.green}}/>
+        <span style={{marginLeft:"auto",fontFamily:"monospace",fontSize:19,color:C.muted}}>TERMUX · COMMAND EXAMPLES</span>
+      </div>
+      <div dir="ltr" style={{textAlign:"left",fontFamily:"monospace",fontSize:22,lineHeight:1.8,overflowWrap:"anywhere"}}>
+        {commands.slice(0,shown).map((command,i)=><div key={command} style={{padding:"12px 8px",marginBottom:9,background:i===shown-1?"rgba(37,217,232,.10)":"transparent",borderLeft:"3px solid "+(i===shown-1?C.cyan:C.line),color:i===shown-1?C.white:"#A8C0D3"}}>
+          <span style={{color:C.green}}>$ </span>{command}
+        </div>)}
+        <span style={{color:C.cyan,opacity:f%18<9?1:0}}>▌</span>
+      </div>
+    </Panel>
+    <div dir="rtl" style={{color:C.amber,fontSize:21,textAlign:"center",marginTop:28,lineHeight:1.6}}>
+      أمثلة توضيحية صحيحة؛ يلزم تسجيل الدخول وتجهيز مستودعك وملف workflow.
+    </div>
+  </AbsoluteFill>;
+};
+
+const RunnerVisual: React.FC = () => {
+  const f=useCurrentFrame();
+  const steps=["Checkout source","Install dependencies","Render Remotion","Upload artifact"];
+  const done=Math.min(4,Math.floor(f/34)+1);
+  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",padding:62}}>
+    <div dir="rtl" style={{fontSize:53,color:C.white,fontWeight:900,textAlign:"center",marginBottom:45}}>السحابة تنفّذ… ثم تعيد الملف</div>
+    <Panel style={{width:"100%",padding:30}}>
+      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+        <Label color={C.cyan}>GITHUB ACTIONS / RUNNER MOCKUP</Label>
+        <Label color={C.amber}>ILLUSTRATION</Label>
+      </div>
+      <div style={{height:5,background:C.line,marginTop:25,marginBottom:30}}>
+        <div style={{height:"100%",width:done/4*100+"%",background:C.cyan}}/>
+      </div>
+      {steps.map((step,i)=><div key={step} style={{display:"flex",alignItems:"center",gap:18,padding:"20px 14px",marginTop:10,borderRadius:12,background:i<done?"#103044":"#0A1727",border:"1px solid "+(i<done?C.cyan:C.line)}}>
+        <div style={{width:34,height:34,borderRadius:30,display:"grid",placeItems:"center",background:i<done?C.green:C.panel2,color:C.bg,fontWeight:900}}>{i<done?"✓":i+1}</div>
+        <div style={{fontFamily:"monospace",fontSize:23,color:i<done?C.white:C.muted}}>{step}</div>
+      </div>)}
+      <div style={{marginTop:30,padding:22,borderRadius:14,border:"1px solid "+C.amber,background:"#261F14",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+        <div><Label color={C.amber}>ARTIFACT READY</Label><div style={{fontFamily:"monospace",fontSize:22,color:C.white,marginTop:10}}>video-001.mp4</div></div>
+        <div style={{fontSize:34,color:C.amber}}>↓</div>
+      </div>
+    </Panel>
+    <svg viewBox="0 0 850 250" style={{width:"85%",height:250,marginTop:25}}>
+      <CloudGlyph x={35} y={35} active/>
+      <path d="M300 130H510" stroke={C.cyan} strokeWidth="5" strokeDasharray="10 12"/>
+      <circle cx={300+Math.min(210,f*4)} cy="130" r="10" fill={C.amber}/>
+      <PhoneGlyph x={580} y={12} scale={.52} active/>
+      <text x="165" y="235" fill={C.muted} fontSize="23" textAnchor="middle">CLOUD</text>
+      <text x="635" y="235" fill={C.muted} fontSize="23" textAnchor="middle">YOUR PHONE</text>
+    </svg>
+  </AbsoluteFill>;
+};
+
+const LimitsVisual: React.FC = () => {
+  const f=useCurrentFrame();
+  const cards=[
+    {n:"01",title:"GPU",body:"المشغّل القياسي CPU؛ مشاهد WebGL الثقيلة قد تبطؤ.",icon:"CPU"},
+    {n:"02",title:"الدقائق",body:"استهلاك المستودعات الخاصة مرتبط بخطة حسابك.",icon:"MINUTES"},
+    {n:"03",title:"المعاينة",body:"ابدأ بـ 0.5× ثم اختبر قبل 1080p.",icon:"PREVIEW"}
+  ];
+  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",padding:58}}>
+    <div dir="rtl" style={{fontSize:58,color:C.white,fontWeight:900,textAlign:"center",marginBottom:45}}>ثلاثة حدود… اعرفها قبل الرندر</div>
+    {cards.map((card,i)=>{
+      const opacity=interpolate(f,[i*17,i*17+20],[0,1],{extrapolateRight:"clamp"});
+      return <Panel key={card.n} style={{width:"100%",padding:25,marginBottom:22,opacity,transform:"translateY("+(1-opacity)*30+"px)",borderColor:C.amber+"88"}}>
+        <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+          <Label color={C.amber}>{card.n} / {card.icon}</Label>
+          <div style={{fontSize:31,color:C.amber,fontWeight:900}}>{card.title}</div>
+        </div>
+        <div dir="rtl" style={{fontSize:27,color:C.white,lineHeight:1.7,marginTop:14}}>{card.body}</div>
+      </Panel>;
+    })}
+    <Panel style={{width:"100%",padding:25,marginTop:6}}>
+      <div style={{display:"flex",justifyContent:"space-between",fontSize:22,color:C.muted}}><span>PREVIEW 0.5×</span><span>FINAL 1.0×</span></div>
+      <div style={{height:13,background:C.line,borderRadius:10,marginTop:18,overflow:"hidden"}}>
+        <div style={{width:Math.min(100,35+f*1.1)+"%",height:"100%",background:"linear-gradient(90deg,"+C.cyan+","+C.amber+")"}}/>
+      </div>
+    </Panel>
+  </AbsoluteFill>;
+};
+
+const OutroVisual: React.FC = () => {
+  const f=useCurrentFrame();
+  const scale=interpolate(f,[0,35],[.88,1],{extrapolateRight:"clamp"});
+  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",textAlign:"center"}}>
+    <svg viewBox="0 0 900 420" style={{width:"85%",height:420,transform:"scale("+scale+")"}}>
+      <PhoneGlyph x={90} y={20} scale={.82} active/>
+      <CloudGlyph x={560} y={115} active/>
+      <path d="M340 205H570" stroke={C.cyan} strokeWidth="5" strokeDasharray="9 12"/>
+      <circle cx={340+Math.min(220,f*5)} cy="205" r="11" fill={C.amber}/>
+    </svg>
+    <div dir="rtl" style={{fontSize:57,color:C.white,fontWeight:900,lineHeight:1.6,marginTop:10}}>
+      هاتفك يتحكم،<br/>والسحابة تنفّذ.
+    </div>
+    <div style={{width:270,height:4,background:C.cyan,margin:"35px auto"}}/>
+    <div style={{fontSize:35,color:C.cyan,fontWeight:900,letterSpacing:0}}>ABU MOHAMMED TECH</div>
+    <Label color={C.muted}>BUILD FROM YOUR PHONE</Label>
+  </AbsoluteFill>;
+};
+
+const WordCaption: React.FC<{scene: Scene}> = ({scene}) => {
+  const f=useCurrentFrame();
+  const active=scene.wordTimings.findIndex(word=>f>=word.startFrame&&f<word.endFrame);
+  return <div dir="rtl" style={{
+    position:"absolute",left:"7%",right:"7%",bottom:"7%",
+    display:"flex",flexWrap:"wrap",justifyContent:"center",alignContent:"center",
+    gap:"4px 10px",minHeight:112,padding:"12px 18px",borderRadius:16,
+    background:"rgba(3,9,18,.84)",border:"1px solid rgba(37,217,232,.30)",
+    fontFamily:"Noto Naskh Arabic,serif",fontSize:27,lineHeight:1.7,
+    textAlign:"center",color:C.white
+  }}>
+    {scene.wordTimings.map((word,index)=>{
+      const shown=f>=word.startFrame;
+      const isActive=index===active;
+      return <span key={index} style={{
+        opacity:shown?1:.34,color:isActive?C.amber:C.white,
+        fontWeight:isActive?900:600,borderBottom:isActive?"2px solid "+C.amber:"2px solid transparent"
+      }}>{word.text}</span>;
+    })}
+  </div>;
+};
+
+const SceneContent: React.FC<{scene: Scene; index: number}> = ({scene,index}) => {
+  const frame=useCurrentFrame();
+  const {height}=useVideoConfig();
+  const enter=interpolate(frame,[0,18],[24,0],{extrapolateRight:"clamp"});
+  let visual:React.ReactNode=null;
+  switch(scene.visual){
+    case "hook": visual=<HookVisual/>; break;
+    case "problem": visual=<ProblemVisual/>; break;
+    case "split": visual=<SplitVisual/>; break;
+    case "flow": visual=<FlowVisual/>; break;
+    case "terminal": visual=<TerminalVisual/>; break;
+    case "runner": visual=<RunnerVisual/>; break;
+    case "limits": visual=<LimitsVisual/>; break;
+    default: visual=<OutroVisual/>;
+  }
+  return <AbsoluteFill style={{overflow:"hidden",color:C.white}}>
+    <Blueprint/>
+    <div style={{position:"absolute",top:"5%",left:"8%",right:"8%",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+      <Label color={C.cyan}>ABU MOHAMMED TECH</Label>
+      <Label>{String(index+1).padStart(2,"0")} / 08</Label>
+    </div>
+    <div style={{position:"absolute",inset:0,transform:"translateY("+enter+"px)"}}>{visual}</div>
+    <WordCaption scene={scene}/>
+    <div style={{position:"absolute",bottom:"3%",left:"8%",right:"8%",height:2,background:C.line}}>
+      <div style={{height:2,width:Math.min(100,frame/Math.max(1,scene.durationInFrames)*100)+"%",background:C.cyan}}/>
+    </div>
+    <div style={{position:"absolute",top:height*.11,left:"8%",right:"8%",height:1,background:"linear-gradient(90deg,transparent,"+C.cyan+"55,transparent)"}}/>
+  </AbsoluteFill>;
+};
+
+export const TechCloudVideo: React.FC<TechCloudProps> = props => (
+  <AbsoluteFill style={{background:C.bg}}>
+    {props.scenes.map((scene,index)=>(
+      <Sequence key={scene.id} from={scene.startFrame} durationInFrames={scene.durationInFrames} name={scene.title}>
+        <SceneContent scene={scene} index={index}/>
+      </Sequence>
+    ))}
+    {props.audio ? <Audio src={staticFile(props.audio)} volume={1}/> : null}
+  </AbsoluteFill>
+);

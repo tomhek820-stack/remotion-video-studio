@@ -1,12 +1,15 @@
-name: Video 001 — Paper History
+name: Video 001 — Phone to Cloud Preview QA
+
 on:
   push:
     branches: [render/video-001]
   workflow_dispatch:
+
 permissions:
   contents: read
+
 jobs:
-  produce:
+  preview:
     runs-on: ubuntu-22.04
     timeout-minutes: 90
     steps:
@@ -19,22 +22,25 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install system render and QA tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg imagemagick
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Install project dependencies
         run: npm install --no-audit --no-fund
-      - name: Install Arabic Piper runtime and image QA
+      - name: Install Piper and image QA
         run: python -m pip install --upgrade pip piper-tts pillow
-      - name: Fetch Arabic Kareem voice model
+      - name: Download Arabic Kareem voice model
         run: |
           mkdir -p .cache/piper
           curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx -o .cache/piper/ar_JO-kareem-medium.onnx
           curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx.json -o .cache/piper/ar_JO-kareem-medium.onnx.json
-          curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/MODEL_CARD -o .cache/piper/MODEL_CARD
           test -s .cache/piper/ar_JO-kareem-medium.onnx
-      - name: Generate narration and measured scene timing
+      - name: Generate narration, procedural sound and measured sentence timings
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
         run: |
           python scripts/video001_audio.py \
             --script productions/video-001/script.md \
@@ -43,41 +49,35 @@ jobs:
             --config .cache/piper/ar_JO-kareem-medium.onnx.json \
             --output public/productions/video-001/narration.mp3 \
             --props productions/video-001/render-props.json \
-            --ffprobe ffprobe --fps 30
-      - name: Typecheck and test
+            --ffprobe ffprobe --ffmpeg ffmpeg --fps 30
+      - name: Validate project and run tests
         run: |
+          npm run validate
           npm run typecheck
           npm test
-      - name: Bundle project-specific Remotion composition
-        run: npx remotion bundle src/video001-entry.tsx --out-dir build/video001
+      - name: Bundle the original 2D composition
+        run: npx remotion bundle src/video001-entry.tsx --out-dir build/video001 --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
       - name: Render one 0.5-scale still per scene
-        run: python scripts/video001_render_qa.py stills --props productions/video-001/render-props.json --output qa
-      - name: Render 0.5-scale full preview
+        env:
+          CHROME_PATH: ${{ steps.chrome.outputs.chrome-path }}
+        run: python scripts/video001_render_qa.py stills --props productions/video-001/render-props.json --output qa/stills
+      - name: Render full 0.5-scale preview
         run: |
-          npx remotion render src/video001-entry.tsx PaperHistoryVideo qa/preview.mp4 \
+          npx remotion render src/video001-entry.tsx TechCloudVideo qa/preview.mp4 \
             --props=productions/video-001/render-props.json --scale=0.5 --codec=h264 --concurrency=4 \
-            --browser-executable="$(which google-chrome)"
-      - name: Create contact sheet and run preview QA
+            --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
+      - name: Create contact sheet and verify preview with audio required
         run: |
-          python scripts/video001_render_qa.py contact-sheet --input qa --output qa/contact-sheet.png
+          python scripts/video001_render_qa.py contact-sheet --input qa/stills --output qa/contact-sheet.png
           python scripts/video001_render_qa.py verify --props productions/video-001/render-props.json --video qa/preview.mp4 --output qa/qa-preview.json --ffprobe ffprobe --silent=false
-      - name: Final full-resolution render
-        run: |
-          npx remotion render src/video001-entry.tsx PaperHistoryVideo out/video-001.mp4 \
-            --props=productions/video-001/render-props.json --codec=h264 --concurrency=4 \
-            --browser-executable="$(which google-chrome)"
-      - name: Verify final video and write factual report
-        run: |
-          python scripts/video001_render_qa.py verify --props productions/video-001/render-props.json --video out/video-001.mp4 --output qa/qa-final.json --ffprobe ffprobe --silent=false
-          python scripts/video001_render_qa.py report --video out/video-001.mp4 --props productions/video-001/render-props.json --report productions/video-001/report.md --qa qa/qa-final.json
-          mkdir -p artifacts
-          cp out/video-001.mp4 artifacts/video-001.mp4
-          cp -r qa artifacts/qa
-          cp public/productions/video-001/narration.mp3 artifacts/narration.mp3
-          cp productions/video-001/report.md productions/video-001/brief.md productions/video-001/shotlist.md productions/video-001/script.md productions/video-001/facts.md productions/video-001/assets.md artifacts/
-      - uses: actions/upload-artifact@v4
+      - name: Upload preview and scene-by-scene QA for visual review
+        uses: actions/upload-artifact@v4
         with:
-          name: video-001-publishable
-          path: artifacts/
+          name: video-001-preview-qa
+          path: |
+            qa/
+            productions/video-001/render-props.json
+            productions/video-001/subtitles.srt
+            public/productions/video-001/narration.mp3
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 14
