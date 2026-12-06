@@ -1,37 +1,34 @@
 # Previewing and rendering
 
 ## Install
-
-Use Node.js 22 or newer and npm:
+Use Node.js 20+, npm and a Chromium build supported by Remotion.
 
 ```bash
-npm ci
+npm install
+npm run validate
+npm run typecheck
+npm test
+npm run build
 ```
 
 ## Preview
-
 ```bash
 npm run dev
 ```
+Open `MainComposition` in Remotion Studio.
 
-Open the composition picker in Remotion Studio. Available compositions are `MainComposition`, `VerticalShort`, and `SmokeTest`.
-
-## Render
-
+## Generate a project specification
 ```bash
-npm run render
-npm run render:vertical
-npm run render:smoke
+npm run generate -- --idea "وصف الفكرة هنا" --duration 30 --width 1080 --height 1920 --output out/project.json
 ```
 
-Files are written under `out/`. The smoke render is intentionally short and is used by CI to verify that Chromium can render an actual MP4.
-
-## Custom props
-
-Create a JSON file, for example `props.json`, with any subset of `title`, `eyebrow`, `accentColor`, `backgroundColor`, `subtitleCues`, and `audioFile`, then pass it to the Remotion CLI:
-
+## Render an MP4
 ```bash
-npx remotion render src/index.ts MainComposition out/custom.mp4 --props=props.json
+npm run produce -- --idea "وصف الفكرة هنا" --duration 30 --width 1080 --height 1920 --output out/final.mp4
 ```
 
-Place audio and other media in `public/`. Set `audioFile` to a path relative to `public/`, such as `audio/narration.mp3`. Set it to `null` to omit audio.
+Import human narration with `--voice audio/recording.webm`; media paths are relative to `public/`. If the renderer runs in CI, set `CHROME_PATH` to the Chromium executable path.
+
+The production command verifies output existence, size and MP4 signature. CI renders an additional project-specific six-second sample and verifies MP4 format and duration with ffprobe.
+
+Android/Termux rendering may be limited by Chromium and native binary compatibility. GitHub Actions or supported Linux is the reproducible render path.

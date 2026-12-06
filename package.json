@@ -1,29 +1,10 @@
 {
-  "name": "universal-generative-motion-studio",
-  "version": "1.0.0",
-  "private": true,
-  "description": "An API-key-free, procedurally generated professional motion graphics and video production engine.",
-  "license": "MIT",
-  "engines": {
-    "node": ">=20"
-  },
-  "scripts": {
-    "dev": "remotion studio src/index.ts",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "render": "remotion render src/index.ts MainComposition out/video.mp4"
-  },
-  "dependencies": {
-    "@remotion/cli": "^4.0.0",
-    "remotion": "^4.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
-    "typescript": "^5.7.2",
-    "vitest": "^2.1.8"
-  }
+  "name":"universal-generative-motion-studio",
+  "version":"1.1.0",
+  "private":true,
+  "description":"Project-specific procedural video production with Remotion; no paid APIs required.",
+  "engines":{"node":">=20"},
+  "scripts":{"dev":"remotion studio src/index.tsx","build":"remotion bundle src/index.tsx --out-dir build","generate":"node --import tsx scripts/generate-project.ts","produce":"node --import tsx scripts/produce.ts","render:smoke":"remotion render src/index.tsx SmokeTest out/ci-smoke.mp4 --frames=0-29","typecheck":"tsc --noEmit","test":"vitest run","validate":"node scripts/validate-project.mjs"},
+  "dependencies":{"@fontsource/noto-naskh-arabic":"^5.2.8","@remotion/cli":"^4.0.0","remotion":"^4.0.0","react":"^18.3.1","react-dom":"^18.3.1"},
+  "devDependencies":{"@types/node":"^22.10.2","@types/react":"^18.3.12","@types/react-dom":"^18.3.1","tsx":"^4.19.2","typescript":"^5.7.2","vitest":"^2.1.8"}
 }

@@ -1,19 +1,7 @@
-# Arabic Human Voiceover
+# Arabic human voiceover
 
-Default target:
+Genuine human narration requires a human recording. Open `public/voice-recorder.html` in a secure browser context, allow microphone access, record, preview and download. The page does not upload audio.
 
-- Modern Standard Arabic.
-- Genuine human male recording.
-- Natural, expressive and professional delivery.
+Move the file to `public/audio/` and pass `--voice audio/recording.webm` to `npm run produce`. The recording is placed at the start of the composition. Fine-grained scene splitting, trim controls and word-level sync are future work.
 
-A real human recording is required for genuine human narration.
-
-Support microphone recording where available and importing existing
-recordings.
-
-Support scene-based narration, trimming, preview, synchronization,
-volume control and audio fades.
-
-Synthetic TTS must be explicitly identified as synthetic.
-
-No paid voice API is mandatory.
+Arabic captions are rendered with RTL direction. The current initial caption timing follows the generated scene durations. No paid voice API or synthetic speech is used.
