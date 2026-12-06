@@ -22,7 +22,7 @@ def main():
   wavs=[]
   for i,s in enumerate(lines):
    target=work/f"sentence-{i+1:02d}.wav"
-   subprocess.run([piper,"--model",a.model,"--config",a.config,"--output_file",str(target),"--sentence_silence","0.08"],input=s+"\n",text=True,check=True)
+   subprocess.run([piper,"--model",a.model,"--config",a.config,"--output_file",str(target),"--sentence_silence","0.08","--length_scale","0.56"],input=s+"\n",text=True,check=True)
    if not target.exists() or target.stat().st_size<1000: raise SystemExit(f"Empty Piper sentence {i+1}")
    wavs.append(target)
   durations=[probe(p,a.ffprobe) for p in wavs]
