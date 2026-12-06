@@ -143,7 +143,7 @@ def main():
     sheet.add_argument("--input", required=True); sheet.add_argument("--output", required=True); sheet.set_defaults(func=contact)
     check = sub.add_parser("verify")
     check.add_argument("--props", required=True); check.add_argument("--video", required=True)
-    check.add_argument("--output", required=True); check.add_argument("--ffprobe", default="ffprobe")
+    check.add_argument("--output", required=True); check.add_argument("--ffprobe", default="ffprobe"); check.add_argument("--silent", choices=["false"], default="false")
     check.set_defaults(func=verify)
     report_parser = sub.add_parser("report")
     report_parser.add_argument("--video", required=True); report_parser.add_argument("--props", required=True)

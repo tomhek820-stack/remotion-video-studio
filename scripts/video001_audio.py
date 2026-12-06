@@ -174,8 +174,10 @@ def main():
     mixed = out.parent / "mixed-final.mp3"
     run([args.ffmpeg, "-y", "-i", str(voice_path), "-i", str(pad), "-i", str(ui),
          "-filter_complex",
-         "[1:a]volume=0.34[bed];[bed][0:a]sidechaincompress=threshold=0.025:ratio=9:attack=20:release=320[ducked];"
-         "[2:a]volume=0.42[ticks];[0:a]volume=1.0[voice];"
+         "[0:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume=1.0[voice];"
+         "[1:a]aresample=48000,pan=stereo|c0=c0|c1=c1,volume=0.34[bed];"
+         "[bed][voice]sidechaincompress=threshold=0.025:ratio=9:attack=20:release=320[ducked];"
+         "[2:a]aresample=48000,pan=stereo|c0=c0|c1=c1,volume=0.42[ticks];"
          "[voice][ducked][ticks]amix=inputs=3:duration=first:dropout_transition=2:normalize=0,"
          "loudnorm=I=-16:TP=-1.5:LRA=11[mix]",
          "-map", "[mix]", "-ar", "48000", "-c:a", "libmp3lame", "-b:a", "192k", str(mixed)])
