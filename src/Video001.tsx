@@ -55,7 +55,7 @@ const Blueprint: React.FC = () => (
 );
 
 const Label: React.FC<{ children: React.ReactNode; color?: string }> = ({children, color = C.muted}) =>
-  <div style={{ color, fontSize: 20, fontWeight: 800, letterSpacing: 0 }}>{children}</div>;
+  <div style={{ color, fontSize: 20, fontWeight: 800 }}>{children}</div>;
 
 const Panel: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> = ({children, style}) =>
   <div style={{
