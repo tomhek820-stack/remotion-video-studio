@@ -16,7 +16,7 @@ export const SyncedSubtitles: React.FC<Props> = ({
     width: "88%", display: "flex", flexDirection: "row", flexWrap: "wrap",
     justifyContent: "center", alignItems: "center", gap: "0.22em 0.34em",
     textAlign: "center", fontFamily, fontSize, fontWeight: 800, lineHeight: 1.65,
-    direction: "rtl", unicodeBidi: "plaintext", letterSpacing: "normal"
+    direction: "rtl", unicodeBidi: "plaintext"
   }}>
     {timings.words.map((item, index) => {
       const active = nowMs >= item.startMs && nowMs < item.endMs;
