@@ -108,7 +108,7 @@ def main():
             target = work / f"sentence-{i + 1:02d}.wav"
             run([piper, "--model", args.model, "--config", args.config,
                  "--output_file", str(target), "--sentence_silence", "0.08",
-                 "--length_scale", "0.78"], input=line + "\n", text=True)
+                 "--length_scale", "0.56"], input=line + "\n", text=True)
             if not target.exists() or target.stat().st_size < 1000:
                 raise SystemExit(f"Empty Piper sentence {i + 1}")
             wavs.append(target)

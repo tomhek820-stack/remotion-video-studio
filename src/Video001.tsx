@@ -112,22 +112,25 @@ const HookVisual: React.FC = () => {
 const ProblemVisual: React.FC = () => {
   const f = useCurrentFrame();
   const cpu = 32 + Math.min(58, f * 1.3);
-  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",padding:70}}>
-    <div dir="rtl" style={{fontSize:56,color:C.white,fontWeight:900,textAlign:"center",marginBottom:48}}>الهاتف يتحكم… لكنه لا يتحمل كل شيء</div>
-    <svg viewBox="0 0 920 620" style={{width:"100%",height:620}}>
-      <PhoneGlyph x={90} y={100} scale={1.05} active/>
-      <Panel style={{position:"absolute",left:"43%",right:"0",top:"15%",padding:28}}>
+  return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",padding:58}}>
+    <div dir="rtl" style={{fontSize:54,color:C.white,fontWeight:900,textAlign:"center",marginBottom:42}}>
+      الهاتف مناسب للتحكم… لا للرندر الثقيل
+    </div>
+    <div style={{display:"flex",alignItems:"center",justifyContent:"space-around",width:"100%",gap:22}}>
+      <svg viewBox="0 0 230 410" style={{width:"34%",height:440}}>
+        <PhoneGlyph x={8} y={8} scale={1.02} active/>
+      </svg>
+      <Panel style={{width:"58%",padding:24}}>
         <Label color={C.cyan}>LOCAL DEVICE / ANDROID</Label>
-        <div style={{fontSize:30,color:C.white,fontWeight:800,marginTop:20}}>طابور الرندر</div>
-        {[0,1,2].map(i=><div key={i} style={{height:12,background:"#1A2B3D",borderRadius:9,marginTop:20,overflow:"hidden"}}>
+        <div dir="rtl" style={{fontSize:29,color:C.white,fontWeight:800,marginTop:22}}>طابور الرندر</div>
+        {[0,1,2].map(i=><div key={i} style={{height:13,background:"#1A2B3D",borderRadius:9,marginTop:20,overflow:"hidden"}}>
           <div style={{height:"100%",width:Math.max(8,Math.min(100,cpu-i*24))+"%",background:i===0?C.amber:C.cyan}}/>
         </div>)}
-        <div style={{fontSize:25,color:C.amber,marginTop:28}}>CPU LOAD · {Math.round(cpu)}%</div>
-        <div style={{fontSize:21,color:C.muted,marginTop:12}}>رندر طويل = ضغط ووقت انتظار</div>
+        <div style={{fontFamily:"monospace",fontSize:24,color:C.amber,marginTop:28}}>CPU LOAD · {Math.round(cpu)}%</div>
+        <div dir="rtl" style={{fontSize:21,color:C.muted,marginTop:13,lineHeight:1.6}}>الرندر الطويل يستهلك الذاكرة والقدرة.</div>
       </Panel>
-      <path d="M340 450H830" stroke={C.line} strokeWidth="3" strokeDasharray="8 12"/>
-      <circle cx={420+Math.sin(f/6)*8} cy="450" r="9" fill={C.amber}/>
-    </svg>
+    </div>
+    <Label color={C.amber}>دع الهاتف يدير… ودع السحابة تحسب</Label>
   </AbsoluteFill>;
 };
 
@@ -165,8 +168,8 @@ const FlowVisual: React.FC = () => {
   return <AbsoluteFill style={{justifyContent:"center",alignItems:"center",padding:"110px 62px"}}>
     <div dir="rtl" style={{fontSize:54,color:C.white,fontWeight:900,textAlign:"center",marginBottom:36}}>رحلة الملف من يدك إلى السحابة… ثم إليك</div>
     <svg viewBox="0 0 850 1060" style={{width:"100%",height:1060}}>
-      <path d="M205 165V300V500V700V900" stroke={C.line} strokeWidth="8" fill="none" strokeLinecap="round"/>
-      <path d={"M205 165V"+(165+735*progress)} stroke={C.cyan} strokeWidth="8" fill="none" strokeLinecap="round"/>
+      <path d="M205 90V290V490V690V890" stroke={C.line} strokeWidth="8" fill="none" strokeLinecap="round"/>
+      <path d={"M205 90V"+(90+800*progress)} stroke={C.cyan} strokeWidth="8" fill="none" strokeLinecap="round"/>
       {nodes.map((node,i)=>{
         const lit=i<=active;
         return <g key={node.name} transform={"translate("+node.x+" "+node.y+")"}>
@@ -177,7 +180,7 @@ const FlowVisual: React.FC = () => {
           <text x="625" y="29" textAnchor="end" fill={lit?C.amber:C.muted} fontSize="22">{node.detail}</text>
         </g>;
       })}
-      <circle cx="205" cy={165+735*progress} r="14" fill={C.amber}/>
+      <circle cx="205" cy={90+800*progress} r="14" fill={C.amber}/>
       <circle cx="205" cy={165+735*progress} r="27" fill="none" stroke={C.amber} opacity=".5" strokeWidth="3"/>
     </svg>
     <Label color={C.cyan}>TERMUX → GIT PUSH → ACTIONS → ARTIFACT → PHONE</Label>
@@ -203,7 +206,7 @@ const TerminalVisual: React.FC = () => {
         <span style={{width:13,height:13,borderRadius:20,background:C.green}}/>
         <span style={{marginLeft:"auto",fontFamily:"monospace",fontSize:19,color:C.muted}}>TERMUX · COMMAND EXAMPLES</span>
       </div>
-      <div dir="ltr" style={{textAlign:"left",fontFamily:"monospace",fontSize:22,lineHeight:1.8,overflowWrap:"anywhere"}}>
+      <div dir="ltr" style={{textAlign:"left",fontFamily:"monospace",fontSize:17,lineHeight:1.9,overflowWrap:"anywhere"}}>
         {commands.slice(0,shown).map((command,i)=><div key={command} style={{padding:"12px 8px",marginBottom:9,background:i===shown-1?"rgba(37,217,232,.10)":"transparent",borderLeft:"3px solid "+(i===shown-1?C.cyan:C.line),color:i===shown-1?C.white:"#A8C0D3"}}>
           <span style={{color:C.green}}>$ </span>{command}
         </div>)}
@@ -292,7 +295,7 @@ const OutroVisual: React.FC = () => {
       هاتفك يتحكم،<br/>والسحابة تنفّذ.
     </div>
     <div style={{width:270,height:4,background:C.cyan,margin:"35px auto"}}/>
-    <div style={{fontSize:35,color:C.cyan,fontWeight:900,letterSpacing:0}}>ABU MOHAMMED TECH</div>
+    <div style={{fontSize:35,color:C.cyan,fontWeight:900}}>ABU MOHAMMED TECH</div>
     <Label color={C.muted}>BUILD FROM YOUR PHONE</Label>
   </AbsoluteFill>;
 };
