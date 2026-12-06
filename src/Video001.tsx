@@ -190,7 +190,7 @@ const FlowVisual: React.FC = () => {
 const TerminalVisual: React.FC = () => {
   const f=useCurrentFrame();
   const commands=[
-    "git init && git add . && git commit -m \"Initial commit\"",
+    "git init",
     "gh repo create my-project --private --source=. --remote=origin --push",
     "gh workflow run video-001.yml",
     "gh run watch",
@@ -214,7 +214,7 @@ const TerminalVisual: React.FC = () => {
       </div>
     </Panel>
     <div dir="rtl" style={{color:C.amber,fontSize:21,textAlign:"center",marginTop:28,lineHeight:1.6}}>
-      أمثلة توضيحية صحيحة؛ يلزم تسجيل الدخول وتجهيز مستودعك وملف workflow.
+      أمثلة توضيحية؛ أنشئ أول commit وسجّل الدخول، وتأكد من أن workflow يدعم workflow_dispatch.
     </div>
   </AbsoluteFill>;
 };
