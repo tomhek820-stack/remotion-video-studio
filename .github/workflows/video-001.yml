@@ -2,6 +2,8 @@ name: Video 001 — Paper History
 on:
   push:
     branches: [render/video-001]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,7 +35,7 @@ jobs:
           mkdir -p .cache/piper
           curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx -o .cache/piper/ar_JO-kareem-medium.onnx
           curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx.json -o .cache/piper/ar_JO-kareem-medium.onnx.json
-          curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/MODEL_CARD -o .cache/piper/MODEL_CARD
+          curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO-kareem/medium/MODEL_CARD -o .cache/piper/MODEL_CARD
           test -s .cache/piper/ar_JO-kareem-medium.onnx
       - name: Generate narration and measured scene timing
         run: |
