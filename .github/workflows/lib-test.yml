@@ -1,0 +1,37 @@
+name: Reusable Library Still Tests
+on:
+  push:
+    branches: [render/lib-test]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+jobs:
+  library-stills:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - name: Render three stills at half scale
+        run: |
+          mkdir -p out/lib-test
+          npx remotion still src/index.tsx SyncedSubtitlesTest out/lib-test/synced-subtitles.png --frame=60 --scale=0.5 --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
+          npx remotion still src/index.tsx TerminalMockTest out/lib-test/terminal-mock.png --frame=60 --scale=0.5 --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
+          npx remotion still src/index.tsx OverlaysTest out/lib-test/overlays.png --frame=30 --scale=0.5 --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reusable-library-stills
+          path: out/lib-test/*.png
+          if-no-files-found: error
+          retention-days: 14

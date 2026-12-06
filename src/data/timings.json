@@ -1,0 +1,12 @@
+{
+  "words": [
+    {"word":"من","startMs":0,"endMs":260},
+    {"word":"جوالك","startMs":270,"endMs":720},
+    {"word":"تستطيع","startMs":740,"endMs":1250},
+    {"word":"إنشاء","startMs":1270,"endMs":1650},
+    {"word":"مشروعك","startMs":1670,"endMs":2250},
+    {"word":"وتشغيله","startMs":2270,"endMs":2850},
+    {"word":"في","startMs":2870,"endMs":3050},
+    {"word":"السحابة","startMs":3070,"endMs":3700}
+  ]
+}
