@@ -1,0 +1,78 @@
+name: Video 001 — Final 1080p Render
+
+on:
+  push:
+    branches: [render/video-001]
+    paths:
+      - productions/video-001/qa-review.md
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  final-render:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: render/video-001
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+        with:
+          chrome-version: stable
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install dependencies and Piper
+        run: |
+          npm install --no-audit --no-fund
+          python -m pip install --upgrade pip piper-tts pillow
+      - name: Download Arabic Kareem voice model
+        run: |
+          mkdir -p .cache/piper
+          curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx -o .cache/piper/ar_JO-kareem-medium.onnx
+          curl -fL --retry 3 https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/ar_JO-kareem-medium.onnx.json -o .cache/piper/ar_JO-kareem-medium.onnx.json
+          test -s .cache/piper/ar_JO-kareem-medium.onnx
+      - name: Recreate narration and measured subtitle timing
+        run: |
+          python scripts/video001_audio.py \
+            --script productions/video-001/script.md \
+            --human-audio productions/video-001/narration.mp3 \
+            --model .cache/piper/ar_JO-kareem-medium.onnx \
+            --config .cache/piper/ar_JO-kareem-medium.onnx.json \
+            --output public/productions/video-001/narration.mp3 \
+            --props productions/video-001/render-props.json \
+            --ffprobe ffprobe --ffmpeg ffmpeg --fps 30
+      - name: Run static validation and tests
+        run: |
+          npm run validate
+          npm run typecheck
+          npm test
+      - name: Render final 1080x1920 MP4
+        run: |
+          npx remotion render src/video001-entry.tsx TechCloudVideo out/video-001.mp4 \
+            --props=productions/video-001/render-props.json --codec=h264 --concurrency=4 \
+            --browser-executable="${{ steps.chrome.outputs.chrome-path }}"
+      - name: Verify final MP4, audio and factual report
+        run: |
+          python scripts/video001_render_qa.py verify --props productions/video-001/render-props.json --video out/video-001.mp4 --output qa/qa-final.json --ffprobe ffprobe --silent=false
+          python scripts/video001_render_qa.py report --video out/video-001.mp4 --props productions/video-001/render-props.json --report productions/video-001/report.md --qa qa/qa-final.json
+          mkdir -p artifacts
+          cp out/video-001.mp4 artifacts/video-001.mp4
+          cp -r qa artifacts/qa
+          cp productions/video-001/report.md productions/video-001/brief.md productions/video-001/shotlist.md productions/video-001/script.md productions/video-001/facts.md productions/video-001/assets.md productions/video-001/qa-review.md artifacts/
+          cp productions/video-001/subtitles.srt artifacts/subtitles.srt
+          cp public/productions/video-001/narration.mp3 artifacts/narration.mp3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-001-publishable-final
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 30
